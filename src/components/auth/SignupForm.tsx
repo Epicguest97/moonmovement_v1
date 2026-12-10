@@ -6,6 +6,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/contexts/AuthContext';
+import AuthAside from './AuthAside';
+import Logo from '@/components/brand/Logo';
 
 interface SignupFormProps {
   onSwitchToLogin: () => void;
@@ -125,33 +127,24 @@ const SignupForm = ({ onSwitchToLogin }: SignupFormProps) => {
   };
 
   return (
-    <div className="relative h-screen w-full overflow-hidden">
-      {/* Full-screen background */}
-      <div className="absolute inset-0 bg-cover bg-center" style={{ 
-        backgroundImage: "url('/auth-background.jpeg')",
-        backgroundSize: 'cover'
-      }} />
-      
-      {/* Content overlay */}
-      <div className="relative z-10 flex h-full w-full">
-        {/* Left side - Text area */}
-        <div className="hidden md:flex md:w-3/5 items-center justify-center p-8">
-          
-        </div>
+    <div className="relative min-h-screen w-full bg-background">
+      <div className="flex min-h-screen w-full">
+        <AuthAside />
         
         {/* Right side - Signup form */}
-        <div className="w-full md:w-2/5 flex items-center justify-center p-4 md:p-8">
-          <Card className="w-full max-w-md bg-sidebar/90 border-sidebar-border backdrop-blur-sm">
-            <CardHeader className="text-center">
-              <CardTitle className="text-2xl font-bold text-white">Create account</CardTitle>
-              <CardDescription className="text-gray-400">
-                Join Moon to start sharing and discussing
+        <div className="flex w-full flex-1 flex-col items-center justify-center p-6 md:p-10">
+          <Logo className="mb-10 self-start md:hidden" />
+          <Card className="w-full max-w-sm border-0 bg-transparent shadow-none">
+            <CardHeader className="px-0 text-left">
+              <CardTitle className="font-display text-[1.75rem] font-normal text-foreground">Create account</CardTitle>
+              <CardDescription className="text-muted-foreground">
+                Post, vote and meet founders near you.
               </CardDescription>
             </CardHeader>
-            <CardContent>
+            <CardContent className="px-0">
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="username" className="text-white">Username</Label>
+                  <Label htmlFor="username" className="text-foreground">Username</Label>
                   <Input
                     id="username"
                     type="text"
@@ -159,12 +152,12 @@ const SignupForm = ({ onSwitchToLogin }: SignupFormProps) => {
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     required
-                    className="bg-sidebar-accent border-sidebar-border text-white"
+                    className="h-11 bg-sidebar border-sidebar-border text-foreground focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-primary"
                   />
                 </div>
                 
                 <div className="space-y-2">
-                  <Label htmlFor="email" className="text-white">Email</Label>
+                  <Label htmlFor="email" className="text-foreground">Email</Label>
                   <Input
                     id="email"
                     type="email"
@@ -172,12 +165,12 @@ const SignupForm = ({ onSwitchToLogin }: SignupFormProps) => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
-                    className="bg-sidebar-accent border-sidebar-border text-white"
+                    className="h-11 bg-sidebar border-sidebar-border text-foreground focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-primary"
                   />
                 </div>
                 
                 <div className="space-y-2">
-                  <Label htmlFor="password" className="text-white">Password</Label>
+                  <Label htmlFor="password" className="text-foreground">Password</Label>
                   <Input
                     id="password"
                     type="password"
@@ -185,12 +178,12 @@ const SignupForm = ({ onSwitchToLogin }: SignupFormProps) => {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
-                    className="bg-sidebar-accent border-sidebar-border text-white"
+                    className="h-11 bg-sidebar border-sidebar-border text-foreground focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-primary"
                   />
                 </div>
                 
                 <div className="space-y-2">
-                  <Label htmlFor="confirmPassword" className="text-white">Confirm Password</Label>
+                  <Label htmlFor="confirmPassword" className="text-foreground">Confirm Password</Label>
                   <Input
                     id="confirmPassword"
                     type="password"
@@ -198,26 +191,26 @@ const SignupForm = ({ onSwitchToLogin }: SignupFormProps) => {
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     required
-                    className="bg-sidebar-accent border-sidebar-border text-white"
+                    className="h-11 bg-sidebar border-sidebar-border text-foreground focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-primary"
                   />
                 </div>
 
-                {error && <div className="text-red-500 text-sm">{error}</div>}
+                {error && <div className="text-sm text-destructive">{error}</div>}
                 
                 <Button 
                   type="submit" 
-                  className="w-full bg-sidebar-primary hover:bg-sidebar-primary/90"
+                  className="h-11 w-full font-bold"
                   disabled={isLoading}
                 >
-                  {isLoading ? 'Creating account...' : 'Sign Up'}
+                  {isLoading ? 'Creating account…' : 'Create account'}
                 </Button>
 
                 <div className="relative my-4">
                   <div className="absolute inset-0 flex items-center">
                     <span className="w-full border-t border-sidebar-border"></span>
                   </div>
-                  <div className="relative flex justify-center text-xs uppercase">
-                    <span className="bg-sidebar px-2 text-gray-400">Or continue with</span>
+                  <div className="relative flex justify-center text-xs">
+                    <span className="bg-background px-3 text-muted-foreground">or</span>
                   </div>
                 </div>
                 
@@ -227,13 +220,13 @@ const SignupForm = ({ onSwitchToLogin }: SignupFormProps) => {
               </form>
               
               <div className="mt-6 text-center">
-                <p className="text-gray-400">
+                <p className="text-muted-foreground">
                   Already have an account?{' '}
                   <button
                     onClick={onSwitchToLogin}
                     className="text-sidebar-primary hover:underline font-medium"
                   >
-                    Sign in
+                    Log in
                   </button>
                 </p>
               </div>

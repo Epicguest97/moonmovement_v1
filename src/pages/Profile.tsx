@@ -300,7 +300,7 @@ const Profile = () => {
               <p className="text-gray-300 mb-4">You need to be logged in to view your profile.</p>
               <Button 
                 onClick={() => window.location.href = '/auth'}
-                className="bg-sidebar-primary hover:bg-sidebar-primary/90 text-white"
+                className="bg-sidebar-primary hover:bg-sidebar-primary/90 text-primary-foreground"
               >
                 Go to Login
               </Button>
@@ -463,7 +463,7 @@ const Profile = () => {
                       <p>You haven't posted anything yet.</p>
                       <Button 
                         onClick={() => window.location.href = '/submit'}
-                        className="mt-4 bg-sidebar-primary hover:bg-sidebar-primary/90 text-white"
+                        className="mt-4 bg-sidebar-primary hover:bg-sidebar-primary/90 text-primary-foreground"
                       >
                         Create Your First Post
                       </Button>
@@ -542,7 +542,7 @@ const Profile = () => {
                       <p>You haven't joined any communities yet.</p>
                       <Button 
                         onClick={() => window.location.href = '/communities'}
-                        className="mt-4 bg-sidebar-primary hover:bg-sidebar-primary/90 text-white"
+                        className="mt-4 bg-sidebar-primary hover:bg-sidebar-primary/90 text-primary-foreground"
                       >
                         Browse Communities
                       </Button>
@@ -605,7 +605,7 @@ const Profile = () => {
                     {profile.profileImage ? (
                       <AvatarImage src={profile.profileImage} />
                     ) : (
-                      <AvatarFallback className="bg-sidebar-primary text-white text-2xl">
+                      <AvatarFallback className="bg-sidebar-primary text-primary-foreground text-2xl">
                         {profile.username.charAt(0).toUpperCase()}
                       </AvatarFallback>
                     )}
@@ -667,7 +667,7 @@ const Profile = () => {
                       />
                       <Button
                         onClick={handleSaveBio}
-                        className="bg-sidebar-primary hover:bg-sidebar-primary/90 text-white"
+                        className="bg-sidebar-primary hover:bg-sidebar-primary/90 text-primary-foreground"
                       >
                         <Save size={16} className="mr-2" />
                         Save Bio
@@ -700,7 +700,7 @@ const Profile = () => {
                 
                 <Button
                   onClick={() => setShowProfileUploader(true)}
-                  className="absolute bottom-2 right-2 bg-sidebar-primary hover:bg-sidebar-primary/90 text-white"
+                  className="absolute bottom-2 right-2 bg-sidebar-primary hover:bg-sidebar-primary/90 text-primary-foreground"
                   size="sm"
                 >
                   <Camera size={16} className="mr-2" />
@@ -736,7 +736,7 @@ const Profile = () => {
                 
                 <Button
                   onClick={() => setShowBackgroundUploader(true)}
-                  className="absolute bottom-2 right-2 bg-sidebar-primary hover:bg-sidebar-primary/90 text-white"
+                  className="absolute bottom-2 right-2 bg-sidebar-primary hover:bg-sidebar-primary/90 text-primary-foreground"
                   size="sm"
                 >
                   <Camera size={16} className="mr-2" />

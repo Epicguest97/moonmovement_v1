@@ -1,4 +1,3 @@
-
 import React from 'react';
 import {
   Dialog,
@@ -7,25 +6,25 @@ import {
   DialogTitle,
   DialogDescription,
 } from '@/components/ui/dialog';
+import { MoonPhase } from '@/components/brand/MoonPhase';
 
 interface ComingSoonModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-const ComingSoonModal: React.FC<ComingSoonModalProps> = ({ isOpen, onClose }) => {
-  return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[425px] bg-sidebar border-sidebar-border">
-        <DialogHeader>
-          <DialogTitle className="text-center text-2xl font-medium text-foreground">Coming Soon!</DialogTitle>
-          <DialogDescription className="text-center pt-2 text-muted-foreground">
-            Our mobile app is under construction. We are working hard to bring it to you soon.
-          </DialogDescription>
-        </DialogHeader>
-      </DialogContent>
-    </Dialog>
-  );
-};
+const ComingSoonModal: React.FC<ComingSoonModalProps> = ({ isOpen, onClose }) => (
+  <Dialog open={isOpen} onOpenChange={onClose}>
+    <DialogContent className="panel sm:max-w-[420px]">
+      <DialogHeader className="items-start text-left">
+        <MoonPhase fraction={0.22} size={36} className="mb-2" />
+        <DialogTitle className="font-display text-xl font-normal">The app is still waxing</DialogTitle>
+        <DialogDescription className="pt-1 text-muted-foreground">
+          The mobile app isn't out yet. Until then, the full site works in your phone's browser.
+        </DialogDescription>
+      </DialogHeader>
+    </DialogContent>
+  </Dialog>
+);
 
 export default ComingSoonModal;

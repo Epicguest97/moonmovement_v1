@@ -100,7 +100,7 @@ const StartChatDialog = ({ open, onClose, onStartChat }: StartChatDialogProps) =
               >
                 <div className="flex items-center gap-3">
                   <div className="relative">
-                    <div className="w-10 h-10 bg-sidebar-primary rounded-full flex items-center justify-center text-white font-semibold">
+                    <div className="w-10 h-10 bg-sidebar-primary rounded-full flex items-center justify-center text-primary-foreground font-semibold">
                       {user.username.charAt(0).toUpperCase()}
                     </div>
                     {user.isOnline && (

@@ -2,89 +2,56 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  MoonMovement — "manga panels under a night sky"
+  Night #15132B · Panel #1F1C3D · Raise #2A2650 · Ink line #3A3566
+  Paper #ECE8FA · Mist #9C97C4 · Moonlight #FFD447 · Akane #FF5D73
+*/
 @layer base {
-  :root {
-    --background: 0 0% 10%;
-    --foreground: 0 0% 70%; /* Reduce whiteness even further */
-
-    --card: 0 0% 15%;
-    --card-foreground: 0 0% 75%; /* Make card text less bright */
-
-    --popover: 0 0% 15%;
-    --popover-foreground: 0 0% 75%; /* Make popover text less bright */
-
-    --primary: 142 76% 36%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 210 79% 46%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 0 0% 20%;
-    --muted-foreground: 0 0% 60%;
-
-    --accent: 0 0% 20%;
-    --accent-foreground: 0 0% 80%; /* Reduce accent text brightness */
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 0 0% 25%;
-    --input: 0 0% 25%;
-    --ring: 0 0% 80%;
-
-    --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 15%;
-    --sidebar-foreground: 0 0% 75%; /* Reduce sidebar text brightness */
-    --sidebar-primary: 142 76% 36%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 0 0% 20%;
-    --sidebar-accent-foreground: 0 0% 80%; /* Reduce brightness */
-    --sidebar-border: 0 0% 25%;
-    --sidebar-ring: 142 76% 36%;
-
-    --font-weight-normal: 400;
-    --font-weight-medium: 500;
-    --font-weight-bold: 600; /* Reduce the boldness */
-  }
-
+  :root,
   .dark {
-    --background: 0 0% 10%;
-    --foreground: 0 0% 98%;
+    --background: 245 39% 12%;
+    --foreground: 253 64% 95%;
 
-    --card: 0 0% 15%;
-    --card-foreground: 0 0% 98%;
+    --card: 245 37% 17%;
+    --card-foreground: 253 64% 95%;
 
-    --popover: 0 0% 15%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 245 37% 17%;
+    --popover-foreground: 253 64% 95%;
 
-    --primary: 142 76% 36%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 46 100% 64%;
+    --primary-foreground: 245 39% 12%;
 
-    --secondary: 210 79% 46%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 246 36% 23%;
+    --secondary-foreground: 253 64% 95%;
 
-    --muted: 0 0% 20%;
-    --muted-foreground: 0 0% 60%;
+    --muted: 246 36% 23%;
+    --muted-foreground: 247 28% 68%;
 
-    --accent: 0 0% 20%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 246 36% 23%;
+    --accent-foreground: 253 64% 95%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 352 100% 68%;
+    --destructive-foreground: 245 39% 12%;
 
-    --border: 0 0% 25%;
-    --input: 0 0% 25%;
-    --ring: 0 0% 80%;
-    
-    --sidebar-background: 0 0% 15%;
-    --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 142 76% 36%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 0 0% 20%;
-    --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 0 0% 25%;
-    --sidebar-ring: 142 76% 36%;
+    --border: 246 32% 30%;
+    --input: 246 32% 30%;
+    --ring: 46 100% 64%;
+
+    --radius: 0.625rem;
+
+    --sidebar-background: 245 37% 17%;
+    --sidebar-foreground: 253 64% 95%;
+    --sidebar-primary: 46 100% 64%;
+    --sidebar-primary-foreground: 245 39% 12%;
+    --sidebar-accent: 246 36% 23%;
+    --sidebar-accent-foreground: 253 64% 95%;
+    --sidebar-border: 246 32% 30%;
+    --sidebar-ring: 46 100% 64%;
+
+    /* panel shadow: hard offset, like a comic frame */
+    --panel-shadow: 4px 4px 0 0 hsl(246 45% 6%);
+    --header-h: 4rem;
   }
 }
 
@@ -93,45 +60,105 @@
     @apply border-border;
   }
 
+  html {
+    color-scheme: dark;
+  }
+
   body {
     @apply bg-background text-foreground;
-    font-weight: var(--font-weight-normal);
+    font-family: 'Zen Kaku Gothic New', 'Hiragino Sans', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'palt' 0;
   }
 
-  /* Ensure no text is too bold or too white */
-  p, span, div, a, button, input, textarea, select, li, td, th {
+  h1, h2, h3, h4 {
     @apply text-foreground;
-    font-weight: var(--font-weight-normal);
+    line-height: 1.25;
+    letter-spacing: -0.005em;
   }
 
-  /* Make headings medium weight instead of bold */
-  h1, h2, h3, h4, h5, h6 {
-    font-weight: var(--font-weight-medium);
-    @apply text-foreground;
+  h1, h2 {
+    font-family: 'Dela Gothic One', 'Zen Kaku Gothic New', sans-serif;
+    font-weight: 400; /* Dela only ships one heavy weight */
   }
-  
-  /* Override common classes that might be making text too bright */
-  .text-white, .text-sidebar-foreground {
-    @apply text-foreground !important;
+
+  h3, h4 {
+    font-weight: 700;
   }
-  
-  /* Ensure links aren't too bright */
-  a:not([class*="text-"]) {
-    @apply text-foreground hover:text-sidebar-primary;
+
+  a:not([class]) {
+    @apply text-primary underline-offset-4 hover:underline;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: hsl(46 100% 64% / 0.35);
+    color: hsl(var(--foreground));
   }
 }
 
-/* Additional styles remain unchanged */
+@layer components {
+  /* A manga panel: ink border + hard offset shadow */
+  .panel {
+    @apply rounded-[var(--radius)] border border-sidebar-border bg-sidebar;
+    box-shadow: var(--panel-shadow);
+  }
 
-.post-card {
-  @apply transition-all duration-200 hover:border-sidebar-primary hover:shadow-md;
+  .font-display {
+    font-family: 'Dela Gothic One', 'Zen Kaku Gothic New', sans-serif;
+    font-weight: 400;
+  }
+
+  /* Screentone: halftone dots used for empty states + hero shading */
+  .screentone {
+    background-image: radial-gradient(hsl(var(--foreground) / 0.09) 1px, transparent 1.2px);
+    background-size: 7px 7px;
+  }
+
+  .post-card {
+    @apply transition-colors duration-150;
+  }
+
+  .post-card:hover {
+    background-color: hsl(246 36% 20%);
+  }
 }
 
-.vote-button {
-  @apply transition-colors duration-200;
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
 }
 
-.vote-button:hover {
-  @apply text-sidebar-primary;
+/* One orchestrated moment: the hero moon waxes in on first load */
+@keyframes moon-wax {
+  from { transform: translateX(0); }
+  to   { transform: translateX(var(--wax-to, 38px)); }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.moon-wax {
+  animation: moon-wax 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.rise-in {
+  animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

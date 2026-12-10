@@ -1,150 +1,45 @@
-
-/* Dark theme styles */
+/* Layout-level behaviour. Colour lives in tokens (src/index.css). */
 body {
-  background-color: #0C0C0F !important;
-  overscroll-behavior: none;
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-y;
+  overscroll-behavior-y: none;
 }
 
-/* Main background */
-.bg-background {
-  background-color: #0C0C0F !important;
-}
-
-/* Sidebar and navbar */
-.bg-sidebar, .bg-sidebar-border {
-  background-color: #18181b !important;
-}
-header.bg-background, header.backdrop-blur {
-  background-color: #111114 !important;
-}
-
-/* Component colors */
-.card, .bg-card, 
-div[class*="post-"], 
-.bg-sidebar,
-.chat-window, 
-.chat-message-container,
-[class*="chat-"],
-.bg-muted,
-.bg-popover,
-[class*="card-"],
-[class*="post-card"],
-[class*="comment-"],
-[class*="chat-room"],
-[class*="message-"],
-form,
-[role="dialog"],
-[class*="popover"],
-[class*="dropdown"] {
-  background-color: #18181b !important;
-}
-
-/* Sticky components */
-.sticky-component {
-  position: sticky;
-  top: 4rem;
-  z-index: 10;
-  background-color: #18181b;
-}
-
-/* Hide scrollbars */
-::-webkit-scrollbar {
-  width: 0px;
-  background: transparent;
-}
-
-/* Prevent touch bounce */
 * {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Add these rules at the end of your file to make borders thinner */
-
-/* Thinner borders for all elements */
-.border {
-  border-width: 0.5px !important;
+/* Thin, on-palette scrollbars instead of hiding them */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--border)) transparent;
+}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 8px;
+  border: 2px solid hsl(var(--background));
 }
 
-/* Specific direction borders */
-.border-b {
-  border-bottom-width: 0.5px !important;
+.sticky-component {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 10;
+  background-color: hsl(var(--sidebar-background));
 }
 
-.border-t {
-  border-top-width: 0.5px !important;
-}
-
-/* Target post cards and their containers specifically */
-.post-card {
-  border: none !important;
-}
-
-/* And add this to completely remove Card component borders */
-.card.post-card {
-  border: none !important;
-}
-
-/* Add this with your other card styles */
-.news-card {
-  border: none !important;
-}
-
-.card.news-card {
-  border: none !important;
-}
-
-div.overflow-hidden.border.border-sidebar-border.rounded-b-lg {
-  border-width: 0.5px !important;
-}
-
-/* Sort controls border */
-.bg-sidebar.border.border-sidebar-border.rounded-t-lg.border-b-0 {
-  border-width: 0.5px !important;
-}
-
-/* Mobile-specific global styles */
 @media (max-width: 767px) {
-  /* Prevent zoom on input focus */
+  /* Prevent iOS zoom on input focus */
   input, select, textarea {
     font-size: 16px !important;
-    transform-origin: left top;
-    zoom: 1;
   }
-  
-  /* Ensure proper viewport */
+
   html, body {
-    width: 100% !important;
-    overflow-x: hidden !important;
-    -webkit-text-size-adjust: 100% !important;
-    -ms-text-size-adjust: 100% !important;
+    width: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
   }
-  
-  /* Mobile container fixes */
-  .container, .mx-auto {
-    max-width: 100% !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-  }
-  
-  /* Mobile card adjustments */
+
   .card {
-    border-radius: 0 !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-  }
-  
-  /* Mobile text sizing */
-  body, input, button, select, textarea {
-    font-size: 16px !important;
-  }
-  
-  /* Mobile form elements */
-  .mobile-form input,
-  .mobile-form textarea,
-  .mobile-form select {
-    width: 100% !important;
-    box-sizing: border-box !important;
+    border-radius: 0;
   }
 }

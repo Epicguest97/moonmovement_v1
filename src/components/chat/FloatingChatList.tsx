@@ -180,7 +180,7 @@ const FloatingChatList = ({ rooms, loading, onChatSelect, onMinimize, currentUse
               >
                 <div className="flex items-center gap-3">
                   <div className="relative">
-                    <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white text-sm font-semibold">
+                    <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-primary-foreground text-sm font-semibold">
                       {getRoomName(room).charAt(0).toUpperCase()}
                     </div>
                     {!room.isGroup && (() => {

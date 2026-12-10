@@ -216,7 +216,7 @@ const UserProfile = () => {
           {profile.profileImage ? (
             <AvatarImage src={profile.profileImage} />
           ) : (
-            <AvatarFallback className="bg-sidebar-primary text-white text-2xl">
+            <AvatarFallback className="bg-sidebar-primary text-primary-foreground text-2xl">
               {profile.username.charAt(0).toUpperCase()}
             </AvatarFallback>
           )}
@@ -360,13 +360,13 @@ const UserProfile = () => {
           <TabsList className="bg-sidebar-accent/20 w-full grid grid-cols-2">
             <TabsTrigger 
               value="posts" 
-              className="data-[state=active]:bg-sidebar-primary data-[state=active]:text-white"
+              className="data-[state=active]:bg-sidebar-primary data-[state=active]:text-primary-foreground"
             >
               Posts ({profile.posts.length})
             </TabsTrigger>
             <TabsTrigger 
               value="comments" 
-              className="data-[state=active]:bg-sidebar-primary data-[state=active]:text-white"
+              className="data-[state=active]:bg-sidebar-primary data-[state=active]:text-primary-foreground"
             >
               Comments ({profile.comments.length})
             </TabsTrigger>

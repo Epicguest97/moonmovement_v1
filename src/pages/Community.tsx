@@ -272,7 +272,7 @@ const Community = () => {
         <Card className="mb-6 bg-sidebar border-sidebar-border">
           {/* Banner */}
           <div 
-            className="h-32 bg-gradient-to-r from-sidebar-primary to-sidebar-primary/80 rounded-t-lg"
+            className="screentone h-32 bg-sidebar-accent rounded-t-lg border-b border-sidebar-border"
             style={community.bannerImage ? { 
               backgroundImage: `url(${community.bannerImage})`, 
               backgroundSize: 'cover', 
@@ -283,7 +283,7 @@ const Community = () => {
           <CardContent className="relative pt-8 pb-4">
             {/* Community Icon */}
             <div className="absolute -top-8 left-6">
-              <div className="w-16 h-16 bg-sidebar-primary text-white rounded-full flex items-center justify-center border-4 border-sidebar">
+              <div className="w-16 h-16 bg-sidebar-primary text-primary-foreground rounded-full flex items-center justify-center border-4 border-sidebar">
                 {community.icon ? (
                   <img src={community.icon} alt={community.name} className="w-full h-full rounded-full object-cover" />
                 ) : (
@@ -335,7 +335,7 @@ const Community = () => {
                   disabled={membershipLoading}
                   className={isMember 
                     ? "bg-gray-600 hover:bg-gray-700 text-white" 
-                    : "bg-sidebar-primary hover:bg-sidebar-primary/90 text-white"
+                    : "bg-sidebar-primary hover:bg-sidebar-primary/90 text-primary-foreground"
                   }
                 >
                   {membershipLoading ? 'Loading...' : (isMember ? 'Leave Community' : 'Join Community')}
@@ -343,7 +343,7 @@ const Community = () => {
               ) : (
                 <Button 
                   onClick={() => window.location.href = '/auth'}
-                  className="bg-sidebar-primary hover:bg-sidebar-primary/90 text-white"
+                  className="bg-sidebar-primary hover:bg-sidebar-primary/90 text-primary-foreground"
                 >
                   Login to Join
                 </Button>
@@ -372,7 +372,7 @@ const Community = () => {
                 </CardContent>
               </Card>
             ) : posts.length > 0 ? (
-              <div className="space-y-0">
+              <div className="panel overflow-hidden divide-y divide-sidebar-border">
                 {posts.map((post, index) => (
                   <PostCard 
                     key={post.id} 

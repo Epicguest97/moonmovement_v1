@@ -1,31 +1,28 @@
-
 import React, { useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import ComingSoonModal from './ComingSoonModal';
 import { Smartphone } from 'lucide-react';
+import ComingSoonModal from './ComingSoonModal';
 
 const DownloadApp = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
     <>
-      <Card className="bg-sidebar border-sidebar-border text-foreground cursor-pointer" onClick={() => setIsModalOpen(true)}>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base font-medium">
-            <Smartphone size={20} />
-            Download our App
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="pt-0">
-          <p className="text-sm text-muted-foreground mb-4">
-            Get the full MoonMovement experience on your phone.
+      <section className="panel relative overflow-hidden p-5">
+        <div className="screentone pointer-events-none absolute inset-0 opacity-70" aria-hidden />
+        <div className="relative">
+          <Smartphone className="mb-3 h-5 w-5 text-primary" aria-hidden />
+          <h2 className="mb-1 font-sans text-base font-bold">MoonMovement for phones</h2>
+          <p className="mb-4 text-sm text-muted-foreground">
+            Follow threads and reply to founders on the go.
           </p>
-          <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
-            Learn More
-          </Button>
-        </CardContent>
-      </Card>
+          <button
+            onClick={() => setIsModalOpen(true)}
+            className="text-sm font-bold text-primary underline-offset-4 hover:underline"
+          >
+            About the app
+          </button>
+        </div>
+      </section>
       <ComingSoonModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </>
   );

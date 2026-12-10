@@ -1,11 +1,10 @@
 import { API_BASE_URL } from '@/config';
 import React, { useState } from 'react';
-import { Card } from '@/components/ui/card';
+import { MoonPhase, phaseForScore } from '@/components/brand/MoonPhase';
 import PostHeader from './PostHeader';
 import PostContent from './PostContent';
 import PostFooter from './PostFooter';
 import EditPostDialog from './EditPostDialog';
-import { cn } from '@/lib/utils';
 import { useNavigate } from 'react-router-dom';
 import { useLocation } from 'react-router-dom';
 
@@ -39,6 +38,8 @@ interface PostCardProps {
   isLast?: boolean;
   onPostUpdate?: () => void;
 }
+
+const formatScore = (n: number) => (Math.abs(n) >= 1000 ? `${(n / 1000).toFixed(1)}k` : `${n}`);
 
 export const PostCard = ({ post, isFirst = true, isLast = false, onPostUpdate }: PostCardProps) => {
   const navigate = useNavigate();
@@ -83,34 +84,39 @@ export const PostCard = ({ post, isFirst = true, isLast = false, onPostUpdate }:
     }
   };
 
+  const score = postData.voteScore || 0;
+  const phase = phaseForScore(score);
+
   return (
     <>
-      <Card className={cn(
-        "post-card bg-sidebar border-sidebar-border border-t-0 first:border-t",
-        isFirst ? "rounded-t-lg" : "rounded-t-none",
-        isLast ? "rounded-b-lg" : "border-b-0 rounded-b-none",
-        "divide-y divide-sidebar-border overflow-hidden"
-      )}>
-        <div className="p-0 pt-2 px-3 relative">
-          <PostHeader post={postData} />
-          
-          <PostContent 
-            post={postData} 
-            isDetailView={false}
-            hideTextContent={hideTextContent} 
-          />
-          
-          <div className="flex items-center justify-between text-xs text-gray-400 py-2">
-            <PostFooter 
-              commentCount={postData.commentCount || 0} 
-              postId={postData.id}
-              subreddit={postData.subreddit}
-              authorUsername={typeof postData.author === 'string' ? postData.author : postData.author.username}
-              onEditClick={() => setIsEditDialogOpen(true)}
-            />
-          </div>
+      <article className="post-card relative flex gap-3 px-3 py-3.5 sm:gap-4 sm:px-4">
+        <div
+          className="flex w-9 shrink-0 flex-col items-center gap-1 pt-0.5"
+          title={`${phase.name}: ${score} ${score === 1 ? 'vote' : 'votes'}`}
+        >
+          <MoonPhase fraction={phase.fraction} size={24} />
+          <span className="tabular text-xs font-bold text-foreground">{formatScore(score)}</span>
+          <span className="sr-only">{score === 1 ? 'vote' : 'votes'}</span>
         </div>
-      </Card>
+
+        <div className="min-w-0 flex-1">
+          <PostHeader post={postData} />
+
+          <PostContent
+            post={postData}
+            isDetailView={false}
+            hideTextContent={hideTextContent}
+          />
+
+          <PostFooter
+            commentCount={postData.commentCount || 0}
+            postId={postData.id}
+            subreddit={postData.subreddit}
+            authorUsername={typeof postData.author === 'string' ? postData.author : postData.author.username}
+            onEditClick={() => setIsEditDialogOpen(true)}
+          />
+        </div>
+      </article>
 
       <EditPostDialog
         isOpen={isEditDialogOpen}

@@ -10,11 +10,10 @@ import {
   MapPin, 
   FileText,
   ChevronDown,
-  ChevronUp
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { Card, CardContent } from '@/components/ui/card';
+import { useAuth } from '@/contexts/AuthContext';
 
 // Define Event interface
 interface Event {
@@ -53,6 +52,7 @@ const LeftSidebar = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const isMobile = useIsMobile();
+  const { isLoggedIn } = useAuth();
   const [openDropdowns, setOpenDropdowns] = useState<string[]>([]);
   const [events, setEvents] = useState<Event[]>([]);
   const [news, setNews] = useState<NewsItem[]>([]);
@@ -177,169 +177,123 @@ const LeftSidebar = () => {
 
   // Fix the sidebar positioning and scrolling behavior
 
-  const sidebarClasses = isMobile 
-    ? "w-full h-full bg-sidebar p-4 overflow-y-auto" 
-    : "fixed left-20 top-20 w-64 bg-sidebar border border-sidebar-border rounded-lg shadow-lg z-10 p-4 max-h-[calc(100vh-6rem)] overflow-y-auto";
+  const formatDate = (dateString: string) =>
+    new Date(dateString).toLocaleDateString('en-IN', { month: 'short', day: 'numeric' });
 
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric'
-    });
+  type Row = { key: string | number; label: string; meta: string; to: string };
+
+  const dropdownData: Record<string, { loading: boolean; rows: Row[]; empty: string; footer?: { label: string; to: string } }> = {
+    Events: {
+      loading: loadingEvents,
+      rows: events.map((e) => ({ key: e.id, label: e.title, meta: formatDate(e.eventDate), to: `/events/${e.id}` })),
+      empty: 'No upcoming events yet',
+      footer: { label: 'All events', to: '/events' },
+    },
+    "What's Happening": {
+      loading: loadingNews,
+      rows: news.map((n) => ({ key: n.id, label: n.title, meta: formatDate(n.publishedAt), to: `/news/${n.id}` })),
+      empty: 'No news yet',
+    },
+    Communities: {
+      loading: loadingCommunities,
+      rows: communities.map((c) => ({ key: c.id, label: `r/${c.name}`, meta: `${c.memberCount}`, to: `/r/${c.name}` })),
+      empty: 'No communities yet',
+      footer: { label: 'Browse communities', to: '/communities' },
+    },
+    Cities: {
+      loading: loadingCities,
+      rows: cities.map((c) => ({ key: c.id, label: c.name, meta: c.state, to: `/districts#${c.id}` })),
+      empty: 'No cities listed yet',
+    },
   };
 
   return (
-    <div ref={sidebarRef} className={sidebarClasses}>
-      {/* Main Navigation */}
-      <nav className="space-y-1">
-        {navigationItems.map((item) => (
-          <div key={item.path} className="flex flex-col">
-            {/* Wrap both link and button in a div with hover styles */}
-            <div 
-              className={cn(
-                "flex items-center rounded-md transition-colors hover:bg-sidebar-accent group",
-                isActive(item.path) && "bg-sidebar-accent"
-              )}
-            >
-              <Link
-                to={item.path}
+    <div ref={sidebarRef} className={cn('w-full', isMobile ? 'pt-1' : '')}>
+      <nav aria-label="Main" className="space-y-0.5">
+        {navigationItems.map((item) => {
+          const active = isActive(item.path);
+          const open = openDropdowns.includes(item.name);
+          const data = dropdownData[item.name];
+          return (
+            <div key={item.path}>
+              <div
                 className={cn(
-                  "flex items-center px-3 py-2 text-sm font-medium transition-colors flex-grow",
-                  isActive(item.path)
-                    ? "text-sidebar-accent-foreground"
-                    : "text-sidebar-foreground group-hover:text-sidebar-accent-foreground"
+                  'group relative flex items-center rounded-lg transition-colors',
+                  active ? 'bg-sidebar-accent' : 'hover:bg-sidebar-accent/60'
                 )}
               >
-                <div className="flex items-center">
-                  <item.icon className="mr-3 h-4 w-4" />
-                  {item.name}
-                </div>
-              </Link>
-              
-              {item.hasDropdown && (
-                <button 
-                  onClick={() => toggleDropdown(item.name)}
-                  className="p-2 text-sidebar-foreground group-hover:text-sidebar-accent-foreground"
+                {active && (
+                  <span className="absolute -left-0.5 top-1.5 bottom-1.5 w-[3px] rounded-full bg-primary" aria-hidden />
+                )}
+                <Link
+                  to={item.path}
+                  aria-current={active ? 'page' : undefined}
+                  className={cn(
+                    'flex flex-1 items-center gap-3 rounded-lg px-3 py-2 text-[0.92rem] transition-colors',
+                    active ? 'font-bold text-foreground' : 'text-muted-foreground group-hover:text-foreground'
+                  )}
                 >
-                  {openDropdowns.includes(item.name) ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
-                </button>
+                  <item.icon className={cn('h-[18px] w-[18px]', active && 'text-primary')} />
+                  {item.name}
+                </Link>
+                {item.hasDropdown && data && (
+                  <button
+                    onClick={() => toggleDropdown(item.name)}
+                    aria-expanded={open}
+                    aria-label={`${open ? 'Hide' : 'Show'} ${item.name}`}
+                    className="mr-1 rounded-md p-1.5 text-muted-foreground hover:text-foreground"
+                  >
+                    <ChevronDown className={cn('h-4 w-4 transition-transform duration-200', open && 'rotate-180')} />
+                  </button>
+                )}
+              </div>
+
+              {open && data && (
+                <div className="my-1 ml-[1.35rem] border-l border-dashed border-sidebar-border pl-3 animate-in fade-in-0 slide-in-from-top-1 duration-200">
+                  {data.loading ? (
+                    <p className="py-2 text-xs text-muted-foreground">Loading…</p>
+                  ) : data.rows.length ? (
+                    <ul className="space-y-0.5 py-1">
+                      {data.rows.map((row) => (
+                        <li key={row.key}>
+                          <button
+                            onClick={() => navigate(row.to)}
+                            className="flex w-full items-baseline gap-2 rounded-md px-2 py-1.5 text-left text-xs text-muted-foreground transition-colors hover:bg-sidebar-accent/60 hover:text-foreground"
+                          >
+                            <span className="flex-1 truncate">{row.label}</span>
+                            <span className="tabular shrink-0 text-[11px] text-primary/80">{row.meta}</span>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="py-2 text-xs text-muted-foreground">{data.empty}</p>
+                  )}
+                  {data.footer && !data.loading && data.rows.length > 0 && (
+                    <Link to={data.footer.to} className="block px-2 pb-1 text-xs font-bold text-primary hover:underline">
+                      {data.footer.label}
+                    </Link>
+                  )}
+                </div>
               )}
             </div>
-
-            {/* Dropdown content for Events */}
-            {item.name === 'Events' && openDropdowns.includes('Events') && (
-              <div className="mt-1 mb-2 -ml-2 w-[calc(100%+16px)] bg-sidebar">
-                <div className="p-3 space-y-1.5">
-                  {loadingEvents ? (
-                    <div className="text-xs py-2 text-center text-sidebar-foreground opacity-70">Loading events...</div>
-                  ) : events.length > 0 ? (
-                    <>
-                      {events.map(event => (
-                        <button
-                          key={event.id}
-                          className="w-full text-left text-xs p-2 hover:bg-sidebar/70 rounded-md flex justify-between items-center transition-colors"
-                          onClick={() => navigate(`/events/${event.id}`)}
-                        >
-                          <span className="truncate flex-1">{event.title}</span>
-                          <span className="ml-2 text-sidebar-primary whitespace-nowrap">{formatDate(event.eventDate)}</span>
-                        </button>
-                      ))}
-                      <div className="pt-2 border-t border-sidebar-border/50">
-                        <Link 
-                          to="/events" 
-                          className="text-xs text-sidebar-primary hover:underline block text-center py-1"
-                        >
-                          View all events
-                        </Link>
-                      </div>
-                    </>
-                  ) : (
-                    <div className="text-xs py-2 text-center text-sidebar-foreground opacity-70">No upcoming events</div>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {/* Dropdown content for What's Happening */}
-            {item.name === "What's Happening" && openDropdowns.includes("What's Happening") && (
-              <div className="mt-1 mb-2 -ml-2 w-[calc(100%+16px)] bg-sidebar">
-                <div className="p-3 space-y-1.5">
-                  {loadingNews ? (
-                    <div className="text-xs py-2 text-center text-sidebar-foreground opacity-70">Loading news...</div>
-                  ) : news.length > 0 ? (
-                    <>
-                      {news.map(newsItem => (
-                        <button
-                          key={newsItem.id}
-                          className="w-full text-left text-xs p-2 hover:bg-sidebar/70 rounded-md flex justify-between items-center transition-colors"
-                          onClick={() => navigate(`/news/${newsItem.id}`)}
-                        >
-                          <span className="truncate flex-1">{newsItem.title}</span>
-                          <span className="ml-2 text-sidebar-primary whitespace-nowrap">{formatDate(newsItem.publishedAt)}</span>
-                        </button>
-                      ))}
-                    </>
-                  ) : (
-                    <div className="text-xs py-2 text-center text-sidebar-foreground opacity-70">No news available</div>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {/* Dropdown content for Communities */}
-            {item.name === 'Communities' && openDropdowns.includes('Communities') && (
-              <div className="mt-1 mb-2 -ml-2 w-[calc(100%+16px)] bg-sidebar">
-                <div className="p-3 space-y-1.5">
-                  {loadingCommunities ? (
-                    <div className="text-xs py-2 text-center text-sidebar-foreground opacity-70">Loading communities...</div>
-                  ) : communities.length > 0 ? (
-                    <>
-                      {communities.map(community => (
-                        <button
-                          key={community.id}
-                          className="w-full text-left text-xs p-2 hover:bg-sidebar/70 rounded-md flex justify-between items-center transition-colors"
-                          onClick={() => navigate(`/r/${community.name}`)}
-                        >
-                          <span className="truncate flex-1">r/{community.name}</span>
-                          <span className="ml-2 text-sidebar-primary whitespace-nowrap">{community.memberCount} members</span>
-                        </button>
-                      ))}
-                    </>
-                  ) : (
-                    <div className="text-xs py-2 text-center text-sidebar-foreground opacity-70">No communities available</div>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {/* Dropdown content for Cities */}
-            {item.name === 'Cities' && openDropdowns.includes('Cities') && (
-              <div className="mt-1 mb-2 -ml-2 w-[calc(100%+16px)] bg-sidebar">
-                <div className="p-3 space-y-1.5">
-                  {loadingCities ? (
-                    <div className="text-xs py-2 text-center text-sidebar-foreground opacity-70">Loading cities...</div>
-                  ) : cities.length > 0 ? (
-                    <>
-                      {cities.map(city => (
-                        <button
-                          key={city.id}
-                          className="w-full text-left text-xs p-2 hover:bg-sidebar/70 rounded-md flex justify-between items-center transition-colors"
-                          onClick={() => navigate(`/districts#${city.id}`)}
-                        >
-                          <span className="truncate flex-1">{city.name}</span>
-                          <span className="ml-2 text-sidebar-primary whitespace-nowrap">{city.state}</span>
-                        </button>
-                      ))}
-                    </>
-                  ) : (
-                    <div className="text-xs py-2 text-center text-sidebar-foreground opacity-70">No cities available</div>
-                  )}
-                </div>
-              </div>
-            )}
-          </div>
-        ))}
+          );
+        })}
       </nav>
+
+      {!isLoggedIn && (
+        <div className="panel mt-6 p-4">
+          <p className="mb-3 text-sm text-muted-foreground">
+            Join to post, vote and talk to founders near you.
+          </p>
+          <Link
+            to="/auth"
+            className="inline-flex h-9 w-full items-center justify-center rounded-lg bg-primary text-sm font-bold text-primary-foreground transition-transform hover:-translate-y-px"
+          >
+            Create an account
+          </Link>
+        </div>
+      )}
     </div>
   );
 };

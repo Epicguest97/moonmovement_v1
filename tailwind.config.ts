@@ -25,12 +25,16 @@ export default {
 				background: 'hsl(var(--background))',
 				foreground: 'hsl(var(--foreground))',
 				reddit: {
-					primary: '#22C55E',
-					secondary: '#0079D3',
-					dark: '#1A1A1B',
-					light: '#DAE0E6',
-					hover: '#16A34A',
+					primary: '#FFD447',
+					secondary: '#8B7CF6',
+					dark: '#15132B',
+					light: '#ECE8FA',
+					hover: '#F5C518',
 				},
+				night: '#15132B',
+				moon: '#FFD447',
+				akane: '#FF5D73',
+				mist: '#9C97C4',
 				primary: {
 					DEFAULT: 'hsl(var(--primary))',
 					foreground: 'hsl(var(--primary-foreground))'
@@ -98,7 +102,9 @@ export default {
 				'accordion-up': 'accordion-up 0.2s ease-out'
 			},
 			fontFamily: {
-				'faustina': ['Faustina', 'serif'],
+				sans: ['"Zen Kaku Gothic New"', '"Hiragino Sans"', 'system-ui', 'sans-serif'],
+				display: ['"Dela Gothic One"', '"Zen Kaku Gothic New"', 'sans-serif'],
+				faustina: ['"Dela Gothic One"', 'sans-serif'],
 			},
 		}
 	},

@@ -25,3 +25,6 @@ dist-ssr
 
 
 .env
+
+# Production database dumps (contain real user data)
+/dump.sql
