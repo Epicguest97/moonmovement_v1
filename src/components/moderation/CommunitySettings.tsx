@@ -175,7 +175,7 @@ const CommunitySettings = ({ community, onCommunityUpdate }: CommunitySettingsPr
             />
             <Label 
               htmlFor="banner-upload"
-              className="cursor-pointer flex items-center gap-2 bg-sidebar-primary hover:bg-sidebar-primary/90 text-white px-4 py-2 rounded-md"
+              className="cursor-pointer flex items-center gap-2 bg-sidebar-primary hover:bg-sidebar-primary/90 text-primary-foreground px-4 py-2 rounded-md"
             >
               <Upload size={16} />
               Upload Banner
@@ -211,7 +211,7 @@ const CommunitySettings = ({ community, onCommunityUpdate }: CommunitySettingsPr
             />
             <Label 
               htmlFor="icon-upload"
-              className="cursor-pointer flex items-center gap-2 bg-sidebar-primary hover:bg-sidebar-primary/90 text-white px-4 py-2 rounded-md"
+              className="cursor-pointer flex items-center gap-2 bg-sidebar-primary hover:bg-sidebar-primary/90 text-primary-foreground px-4 py-2 rounded-md"
             >
               <Upload size={16} />
               Upload Icon

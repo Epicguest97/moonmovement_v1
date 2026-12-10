@@ -142,7 +142,7 @@ const FloatingChatWindow = ({ room, currentUserId, onClose, onMessageSent }: Flo
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 min-w-0">
             <div className="relative">
-              <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white text-sm font-semibold">
+              <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-primary-foreground text-sm font-semibold">
                 {getRoomName().charAt(0).toUpperCase()}
               </div>
               {!room.isGroup && (() => {

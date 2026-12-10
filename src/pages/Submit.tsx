@@ -340,7 +340,7 @@ const Submit = () => {
             </Button>
             <Button 
               type="submit" 
-              className="bg-sidebar-primary hover:bg-sidebar-primary/90 text-white"
+              className="bg-sidebar-primary hover:bg-sidebar-primary/90 text-primary-foreground"
               disabled={!title.trim() || !selectedCommunity || loading || isUploading}
             >
               {loading ? 'Posting...' : 'Post'}

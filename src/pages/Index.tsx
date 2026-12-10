@@ -5,9 +5,8 @@ import MainLayout from '@/components/layout/MainLayout';
 import { PostCard, Post } from '@/components/post/PostCard';
 import CreatePostModal from '@/components/post/CreatePostModal';
 import { Button } from '@/components/ui/button';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Flame, TrendingUp, Clock } from 'lucide-react';
-import { Input } from '@/components/ui/input';
+import Hero from '@/components/home/Hero';
 
 const Index = () => {
   const [posts, setPosts] = useState<Post[]>([]);
@@ -143,157 +142,126 @@ const Index = () => {
     navigate(`/r/${communityName}`);
   };
 
-  if (loading && posts.length === 0) {
-    return (
-      <MainLayout>
-        <div className="w-full max-w-full">
-          <div className="bg-sidebar/50 p-8 border border-sidebar-border rounded-lg text-center">
-            <h2 className="text-xl font-semibold mb-2 text-foreground">Loading posts...</h2>
-            <p className="text-muted-foreground">Please wait while we fetch the latest content.</p>
-          </div>
-        </div>
-      </MainLayout>
-    );
-  }
+  const sortTabs = [
+    { key: 'hot' as const, label: 'Popular', icon: Flame },
+    { key: 'new' as const, label: 'New', icon: Clock },
+    { key: 'top' as const, label: 'Top', icon: TrendingUp },
+  ];
 
-  if (error && posts.length === 0) {
-    return (
-      <MainLayout>
-        <div className="w-full max-w-full">
-          <div className="bg-sidebar/50 p-8 border border-sidebar-border rounded-lg text-center">
-            <h2 className="text-xl font-semibold mb-2 text-red-400">Error</h2>
-            <p className="text-muted-foreground mb-4 break-words">{error}</p>
-            <Button onClick={() => fetchPosts(1, false)}>
-              Try Again
-            </Button>
-          </div>
+  const renderFeedBody = () => {
+    if (loading && posts.length === 0) {
+      return (
+        <div className="space-y-0 divide-y divide-sidebar-border" aria-busy="true" aria-label="Loading posts">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="flex gap-4 p-4">
+              <div className="h-10 w-8 animate-pulse rounded-md bg-sidebar-accent" />
+              <div className="flex-1 space-y-2">
+                <div className="h-3 w-32 animate-pulse rounded bg-sidebar-accent" />
+                <div className="h-4 w-3/4 animate-pulse rounded bg-sidebar-accent" />
+                <div className="h-3 w-1/2 animate-pulse rounded bg-sidebar-accent" />
+              </div>
+            </div>
+          ))}
         </div>
-      </MainLayout>
+      );
+    }
+
+    if (error && posts.length === 0) {
+      return (
+        <div className="screentone px-6 py-12 text-center">
+          <h2 className="mb-2 font-sans text-lg font-bold">Posts didn't load</h2>
+          <p className="mx-auto mb-5 max-w-sm text-sm text-muted-foreground">
+            The server didn't respond. Check your connection, then try again.
+          </p>
+          <Button onClick={() => fetchPosts(1, false)} className="font-bold">Try again</Button>
+        </div>
+      );
+    }
+
+    if (sortedPosts.length === 0) {
+      return (
+        <div className="screentone px-6 py-12 text-center">
+          <h2 className="mb-2 font-sans text-lg font-bold">
+            {searchQuery ? `Nothing matches "${searchQuery}"` : 'No posts yet'}
+          </h2>
+          <p className="mx-auto mb-5 max-w-sm text-sm text-muted-foreground">
+            {searchQuery
+              ? 'Try a shorter search, or a community name.'
+              : 'Start the first thread: what are you building, and what are you stuck on?'}
+          </p>
+          {searchQuery ? (
+            <Button variant="outline" onClick={() => navigate('/')}>Clear search</Button>
+          ) : (
+            <Button onClick={() => setIsCreatePostModalOpen(true)} className="font-bold">Write a post</Button>
+          )}
+        </div>
+      );
+    }
+
+    return (
+      <>
+        <ul className="divide-y divide-sidebar-border">
+          {sortedPosts.map((post) => (
+            <li key={post.id}>
+              <PostCard post={post} isFirst={false} isLast={false} />
+            </li>
+          ))}
+        </ul>
+        {loadingMore && (
+          <p className="border-t border-sidebar-border p-6 text-center text-sm text-muted-foreground">Loading more posts…</p>
+        )}
+        {!hasNextPage && posts.length > 0 && (
+          <p className="border-t border-sidebar-border p-5 text-center text-sm text-muted-foreground">
+            You're all caught up.
+          </p>
+        )}
+      </>
     );
-  }
+  };
 
   return (
     <MainLayout>
-      <div className="space-y-6 w-full max-w-full overflow-x-hidden">
-        {/* Hero Section with natural landscape background */}
-        <div className="relative rounded-lg overflow-hidden h-[350px]">
-          <div 
-            className="absolute inset-0 bg-cover bg-center"
-            style={{
-              backgroundImage: 'url(/banner.jpeg)',
-              backgroundPosition: 'center 30%'
-            }}
-          >
-          </div>
-          <div className="relative z-10 p-6 pb-5 text-white flex flex-col justify-end h-full">
-            <div onClick={() => setIsCreatePostModalOpen(true)} className="block">
-              <Input 
-                placeholder="Create a post..." 
-                className="bg-sidebar/60 hover:bg-sidebar/80 border-sidebar-border/50 cursor-pointer text-white placeholder:text-gray-300 rounded-full px-4 py-2 text-sm backdrop-blur-sm w-full"
-                readOnly
-              />
-            </div>
-          </div>
-        </div>
+      <div className="w-full space-y-5">
+        {!searchQuery && <Hero onCompose={() => setIsCreatePostModalOpen(true)} />}
 
-        {/* Search Results Info */}
         {searchQuery && (
-          <div className="bg-sidebar/30 border border-sidebar-border rounded-lg p-4">
-            <p className="text-foreground break-words">
-              Showing results for: <span className="font-semibold break-all">"{searchQuery}"</span>
-              {sortedPosts.length > 0 && (
-                <span className="text-muted-foreground ml-2">({sortedPosts.length} results)</span>
-              )}
+          <div className="px-4 md:px-0">
+            <h1 className="font-sans text-xl font-bold">
+              Results for "<span className="break-all">{searchQuery}</span>"
+            </h1>
+            <p className="text-sm text-muted-foreground">
+              {sortedPosts.length} {sortedPosts.length === 1 ? 'post' : 'posts'}
             </p>
           </div>
         )}
-        
-        {/* Sort Controls + Posts List - Combined */}
-        <div className="space-y-0 w-full max-w-full"> 
-          {/* Sort Controls with rounded top corners */}
-          <div className="bg-sidebar border border-sidebar-border rounded-t-lg border-b-0 overflow-x-hidden">
-            <div className="flex p-3 gap-2 flex-wrap">
-              <Button 
-                variant={sortBy === 'hot' ? 'default' : 'ghost'} 
-                size="sm" 
-                className={sortBy === 'hot' ? 'bg-primary text-primary-foreground' : ''}
-                onClick={() => handleSortChange('hot')}
-              >
-                <Flame size={16} className="mr-2" />
-                Popular
-              </Button>
-              <Button 
-                variant={sortBy === 'new' ? 'default' : 'ghost'} 
-                size="sm" 
-                className={sortBy === 'new' ? 'bg-primary text-primary-foreground' : ''}
-                onClick={() => handleSortChange('new')}
-              >
-                <Clock size={16} className="mr-2" />
-                New
-              </Button>
-              <Button 
-                variant={sortBy === 'top' ? 'default' : 'ghost'} 
-                size="sm" 
-                className={sortBy === 'top' ? 'bg-primary text-primary-foreground' : ''}
-                onClick={() => handleSortChange('top')}
-              >
-                <TrendingUp size={16} className="mr-2" />
-                Top
-              </Button>
-            </div>
-          </div>
 
-          {/* Posts List with only bottom rounded corners on last post */}
-          {sortedPosts.length > 0 ? (
-            <div className="overflow-hidden border border-sidebar-border rounded-b-lg w-full">
-              {sortedPosts.map((post, index) => (
-                <div key={post.id} className="post-container">
-                  <PostCard 
-                    post={post} 
-                    isFirst={false}
-                    isLast={index === sortedPosts.length - 1 && !hasNextPage}
-                  />
-                  {index !== sortedPosts.length - 1 && (
-                    <div className="mx-4 h-[1px] bg-gray-700/80"></div>
-                  )}
-                </div>
-              ))}
-              
-              {/* Loading indicator for infinite scroll */}
-              {loadingMore && (
-                <div className="p-8 text-center border-t border-sidebar-border">
-                  <p className="text-muted-foreground">Loading more posts...</p>
-                </div>
-              )}
-              
-              {/* End of posts indicator */}
-              {!hasNextPage && posts.length > 0 && (
-                <div className="p-4 text-center border-t border-sidebar-border">
-                  <p className="text-muted-foreground text-sm">You've reached the end!</p>
-                </div>
-              )}
-            </div>
-          ) : (
-            <div className="bg-sidebar/30 p-8 border border-sidebar-border rounded-lg text-center w-full">
-              <p className="text-muted-foreground break-words">
-                {searchQuery ? 'No posts match your search.' : 'No posts available yet.'}
-              </p>
-              {searchQuery && (
-                <Button 
-                  variant="ghost" 
-                  className="mt-4" 
-                  onClick={() => navigate('/')}
+        <section className="panel overflow-hidden max-md:rounded-none max-md:border-x-0" aria-label="Posts">
+          <div className="flex items-center gap-1 border-b border-sidebar-border px-2 sm:px-3" role="tablist" aria-label="Sort posts">
+            {sortTabs.map(({ key, label, icon: Icon }) => {
+              const active = sortBy === key;
+              return (
+                <button
+                  key={key}
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => handleSortChange(key)}
+                  className={
+                    'relative flex items-center gap-1.5 px-3 py-3 text-sm transition-colors ' +
+                    (active ? 'font-bold text-foreground' : 'text-muted-foreground hover:text-foreground')
+                  }
                 >
-                  Clear search
-                </Button>
-              )}
-            </div>
-          )}
-        </div>
+                  <Icon className={'h-4 w-4 ' + (active ? 'text-primary' : '')} />
+                  {label}
+                  {active && <span className="absolute inset-x-3 -bottom-px h-[3px] rounded-t bg-primary" aria-hidden />}
+                </button>
+              );
+            })}
+          </div>
+          {renderFeedBody()}
+        </section>
       </div>
 
-      {/* Create Post Modal */}
-      <CreatePostModal 
+      <CreatePostModal
         isOpen={isCreatePostModalOpen}
         onClose={() => setIsCreatePostModalOpen(false)}
       />

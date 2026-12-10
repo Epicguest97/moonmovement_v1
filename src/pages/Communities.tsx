@@ -239,7 +239,7 @@ const Communities = () => {
                 {isLoggedIn && (
                   <Button 
                     onClick={() => navigate('/create-community')}
-                    className="bg-sidebar-primary hover:bg-sidebar-primary/90 text-white w-full sm:w-auto"
+                    className="bg-sidebar-primary hover:bg-sidebar-primary/90 text-primary-foreground w-full sm:w-auto"
                   >
                     <Plus className="h-4 w-4 mr-2" />
                     Create Community
@@ -278,7 +278,7 @@ const Communities = () => {
                   <Card key={community.id} className="overflow-hidden bg-sidebar border-sidebar-border hover:border-sidebar-primary/50 transition-all duration-200">
                     {/* Banner */}
                     <div 
-                      className="h-24 bg-gradient-to-r from-sidebar-primary to-sidebar-primary/80"
+                      className="screentone h-24 bg-sidebar-accent border-b border-sidebar-border"
                       style={community.bannerImage ? { 
                         backgroundImage: `url(${community.bannerImage})`, 
                         backgroundSize: 'cover', 
@@ -289,7 +289,7 @@ const Communities = () => {
                     <CardContent className="relative pt-8 pb-4">
                       {/* Community Icon */}
                       <div className="absolute -top-6 left-4">
-                        <div className="w-12 h-12 bg-sidebar-primary text-white rounded-full flex items-center justify-center border-4 border-sidebar">
+                        <div className="w-12 h-12 bg-sidebar-primary text-primary-foreground rounded-full flex items-center justify-center border-4 border-sidebar">
                           {community.icon ? (
                             <img src={community.icon} alt={community.name} className="w-full h-full rounded-full object-cover" />
                           ) : (
@@ -322,7 +322,7 @@ const Communities = () => {
                           onClick={() => handleJoinLeave(community.id, community.isJoined)}
                           className={community.isJoined 
                             ? "w-full bg-gray-600 hover:bg-gray-700 text-white" 
-                            : "w-full bg-sidebar-primary hover:bg-sidebar-primary/90 text-white"
+                            : "w-full bg-sidebar-primary hover:bg-sidebar-primary/90 text-primary-foreground"
                           }
                           size="sm"
                         >

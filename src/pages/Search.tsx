@@ -155,7 +155,7 @@ const Search = () => {
                       <CardContent className="p-4">
                         <div className="flex items-center gap-4">
                           <Avatar className="h-12 w-12">
-                            <AvatarFallback className="bg-sidebar-primary text-white">
+                            <AvatarFallback className="bg-sidebar-primary text-primary-foreground">
                               {user.username.charAt(0).toUpperCase()}
                             </AvatarFallback>
                           </Avatar>

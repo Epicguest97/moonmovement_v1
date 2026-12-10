@@ -1,31 +1,35 @@
-// ComingSoon.tsx
+import React from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import MainLayout from '@/components/layout/MainLayout';
+import { Button } from '@/components/ui/button';
+import { MoonPhase } from '@/components/brand/MoonPhase';
 
-import React from "react";
-import MainLayout from "@/components/layout/MainLayout";
-import { Button } from "@/components/ui/button";
-import { useNavigate } from "react-router-dom";
+const sectionNames: Record<string, string> = {
+  '/events': 'Events',
+  '/districts': 'Cities',
+  '/misc': 'This section',
+};
 
 const ComingSoon: React.FC = () => {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const name = sectionNames[pathname] || 'This section';
 
   return (
     <MainLayout>
-      <div className="space-y-6 w-full max-w-full">
-        <div className="bg-sidebar border border-sidebar-border rounded-lg p-8 text-center">
-          <h1 className="text-2xl font-bold mb-4 text-foreground">
-            Coming Soon!
-          </h1>
-          <p className="text-lg mb-6 text-muted-foreground">
-            We're working hard to bring you this feature. Please check back later.
+      <section className="panel relative overflow-hidden p-8 sm:p-10">
+        <div className="screentone pointer-events-none absolute inset-0" aria-hidden />
+        <div className="relative">
+          <MoonPhase fraction={0.22} size={48} className="mb-5" />
+          <h1 className="mb-2 text-3xl">{name} is still waxing</h1>
+          <p className="mb-7 max-w-md text-muted-foreground">
+            It isn't ready yet. In the meantime, the feed and communities are where founders are talking.
           </p>
-          <Button
-            onClick={() => navigate("/")}
-            className="bg-sidebar-primary hover:bg-sidebar-primary/90 text-white"
-          >
-            Back to Home
+          <Button onClick={() => navigate('/')} className="font-bold">
+            Back to the feed
           </Button>
         </div>
-      </div>
+      </section>
     </MainLayout>
   );
 };

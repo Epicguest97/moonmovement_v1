@@ -305,7 +305,7 @@ const UnicornsIndia = () => {
                                 globalIndex === 0 ? 'bg-yellow-500 text-black' :
                                 globalIndex === 1 ? 'bg-gray-300 text-black' :
                                 globalIndex === 2 ? 'bg-amber-600 text-white' :
-                                'bg-sidebar-primary text-white'
+                                'bg-sidebar-primary text-primary-foreground'
                               }`}>
                                 #{globalIndex + 1}
                               </div>

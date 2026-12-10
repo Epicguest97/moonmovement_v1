@@ -1,20 +1,13 @@
-
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
-import { 
-  MessageSquare,
-  Share,
-  Bookmark,
-  MoreHorizontal,
-  Edit
-} from 'lucide-react';
+import { toast } from 'sonner';
+import { MessageSquare, Share, Bookmark, MoreHorizontal, Edit } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
-  DropdownMenuTrigger
+  DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 
 interface PostFooterProps {
@@ -25,69 +18,62 @@ interface PostFooterProps {
   onEditClick?: () => void;
 }
 
-const PostFooter = ({ commentCount, postId, subreddit, authorUsername, onEditClick }: PostFooterProps) => {
-  // Check if current user is the author
+const action =
+  'relative z-20 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground';
+
+const PostFooter = ({ commentCount, postId, authorUsername, onEditClick }: PostFooterProps) => {
   const currentUsername = localStorage.getItem('username');
   const isAuthor = currentUsername === authorUsername;
 
+  const handleShare = async () => {
+    const url = `${window.location.origin}/post/${postId}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      toast.success('Link copied');
+    } catch {
+      toast.error("Couldn't copy the link. Copy it from the address bar instead.");
+    }
+  };
+
   return (
-    <div className="flex items-center justify-between text-xs text-gray-400 mt-3 pt-2">
-      <div className="flex items-center space-x-4">
-        <Link 
-          to={`/post/${postId}`}
-          className="flex items-center space-x-1 hover:text-white transition-colors"
-        >
-          <MessageSquare size={16} />
-          <span>{commentCount} {commentCount === 1 ? 'comment' : 'comments'}</span>
+    <div className="-ml-2.5 mt-2 flex items-center justify-between">
+      <div className="flex items-center gap-0.5">
+        <Link to={`/post/${postId}`} className={action}>
+          <MessageSquare className="h-4 w-4" />
+          <span className="tabular">{commentCount}</span>
+          <span className="max-sm:sr-only">{commentCount === 1 ? 'comment' : 'comments'}</span>
         </Link>
 
-        <Button 
-          variant="ghost" 
-          size="sm" 
-          className="flex items-center text-xs text-gray-400 hover:text-white p-1 h-auto"
-        >
-          <Share size={16} className="mr-1" />
-          <span>Share</span>
-        </Button>
+        <button type="button" className={action} onClick={handleShare}>
+          <Share className="h-4 w-4" />
+          <span className="max-sm:sr-only">Share</span>
+        </button>
 
         {isAuthor && onEditClick && (
-          <Button 
-            variant="ghost" 
-            size="sm" 
-            className="flex items-center text-xs text-gray-400 hover:text-white p-1 h-auto"
-            onClick={onEditClick}
-          >
-            <Edit size={16} className="mr-1" />
-            <span>Edit</span>
-          </Button>
+          <button type="button" className={action} onClick={onEditClick}>
+            <Edit className="h-4 w-4" />
+            <span className="max-sm:sr-only">Edit</span>
+          </button>
         )}
       </div>
 
-      <div className="flex items-center space-x-2">
-        <Button 
-          variant="ghost" 
-          size="sm" 
-          className="flex items-center text-xs text-gray-400 hover:text-white p-1 h-auto"
-        >
-          <Bookmark size={16} className="mr-1" />
-          <span>Save</span>
-        </Button>
-        
+      <div className="flex items-center gap-0.5">
+        <button type="button" className={action}>
+          <Bookmark className="h-4 w-4" />
+          <span className="max-sm:sr-only">Save</span>
+        </button>
+
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button 
-              variant="ghost" 
-              size="sm" 
-              className="flex items-center text-xs text-gray-400 hover:text-white p-1 h-auto"
-            >
-              <MoreHorizontal size={16} />
-            </Button>
+            <button type="button" className={action} aria-label="More actions">
+              <MoreHorizontal className="h-4 w-4" />
+            </button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuItem>Hide</DropdownMenuItem>
             <DropdownMenuItem>Report</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>Block Community</DropdownMenuItem>
+            <DropdownMenuItem>Block community</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>

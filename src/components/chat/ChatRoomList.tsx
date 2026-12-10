@@ -58,7 +58,7 @@ const ChatRoomList = ({ rooms, selectedRoom, onRoomSelect, currentUserId }: Chat
     
     const name = getRoomName(room);
     return (
-      <div className="w-12 h-12 bg-sidebar-primary rounded-full flex items-center justify-center text-white font-semibold text-lg relative">
+      <div className="w-12 h-12 bg-sidebar-primary rounded-full flex items-center justify-center text-primary-foreground font-semibold text-lg relative">
         {name.charAt(0).toUpperCase()}
         {isUserOnline(room) && (
           <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></div>
@@ -149,7 +149,7 @@ const ChatRoomList = ({ rooms, selectedRoom, onRoomSelect, currentUserId }: Chat
                   )}
                 </div>
                 {room._count.messages > 0 && (
-                  <Badge variant="secondary" className="ml-2 bg-sidebar-primary text-white text-xs h-5 min-w-5 rounded-full flex items-center justify-center flex-shrink-0">
+                  <Badge variant="secondary" className="ml-2 bg-sidebar-primary text-primary-foreground text-xs h-5 min-w-5 rounded-full flex items-center justify-center flex-shrink-0">
                     {room._count.messages > 99 ? '99+' : room._count.messages}
                   </Badge>
                 )}

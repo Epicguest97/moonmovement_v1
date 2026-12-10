@@ -180,7 +180,7 @@ const Settings = () => {
               <p className="text-gray-300 mb-4">You need to be logged in to access settings.</p>
               <Button 
                 onClick={() => window.location.href = '/auth'}
-                className="bg-sidebar-primary hover:bg-sidebar-primary/90 text-white"
+                className="bg-sidebar-primary hover:bg-sidebar-primary/90 text-primary-foreground"
               >
                 Go to Login
               </Button>
@@ -261,7 +261,7 @@ const Settings = () => {
                   <Button 
                     type="submit" 
                     disabled={profileLoading}
-                    className="bg-sidebar-primary hover:bg-sidebar-primary/90 text-white"
+                    className="bg-sidebar-primary hover:bg-sidebar-primary/90 text-primary-foreground"
                   >
                     <Save size={16} className="mr-2" />
                     {profileLoading ? 'Saving...' : 'Save Profile'}
@@ -305,7 +305,7 @@ const Settings = () => {
                   <Button 
                     type="submit" 
                     disabled={accountLoading}
-                    className="bg-sidebar-primary hover:bg-sidebar-primary/90 text-white"
+                    className="bg-sidebar-primary hover:bg-sidebar-primary/90 text-primary-foreground"
                   >
                     <Save size={16} className="mr-2" />
                     {accountLoading ? 'Saving...' : 'Save Account'}
@@ -364,7 +364,7 @@ const Settings = () => {
                   <Button 
                     type="submit" 
                     disabled={passwordLoading}
-                    className="bg-sidebar-primary hover:bg-sidebar-primary/90 text-white"
+                    className="bg-sidebar-primary hover:bg-sidebar-primary/90 text-primary-foreground"
                   >
                     <Lock size={16} className="mr-2" />
                     {passwordLoading ? 'Changing...' : 'Change Password'}

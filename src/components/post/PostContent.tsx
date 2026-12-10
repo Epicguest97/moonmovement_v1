@@ -30,7 +30,7 @@ const PostContent = ({
           <img 
             src={post.imageUrl} 
             alt={post.title} 
-            className="max-w-full w-full h-auto rounded-md object-cover" 
+            className="max-w-full w-full h-auto rounded-lg border border-sidebar-border object-cover" 
           />
         </div>
       );
@@ -71,7 +71,7 @@ const PostContent = ({
           "mt-1 text-sm overflow-hidden",
           hasOnlyText && !isDetailView ? "mb-0 pb-0" : "mb-1 pb-1"
         )}>
-          <p className="whitespace-pre-line break-words overflow-wrap-anywhere">{content}</p>
+          <p className="whitespace-pre-line break-words text-foreground/80">{content}</p>
           
           {shouldTruncate && (
             <Button 

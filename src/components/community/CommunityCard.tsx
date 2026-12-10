@@ -56,16 +56,16 @@ const CommunityCard = (props: Props) => {
   };
 
   return (
-    <Card className="overflow-hidden mb-4 hover:shadow-md transition-shadow duration-200">
+    <Card className="panel mb-4 overflow-hidden">
       <div 
-        className="h-20 bg-gradient-to-r from-reddit-primary to-reddit-secondary" 
+        className="screentone h-20 bg-sidebar-accent" 
         style={imageUrl ? { backgroundImage: `url(${imageUrl})`, backgroundSize: 'cover', backgroundPosition: 'center' } : {}}
       />
       
       <CardContent className="relative pt-8 pb-2">
         {/* Community icon */}
-        <div className="absolute -top-6 left-4 rounded-full bg-white border-4 border-white">
-          <div className="rounded-full bg-reddit-primary text-white w-12 h-12 flex items-center justify-center overflow-hidden">
+        <div className="absolute -top-6 left-4 rounded-full border-4 border-sidebar">
+          <div className="rounded-full bg-primary text-primary-foreground font-display w-12 h-12 flex items-center justify-center overflow-hidden">
             <span className="text-lg font-bold">r/</span>
           </div>
         </div>
@@ -74,7 +74,7 @@ const CommunityCard = (props: Props) => {
           <h3 className="font-bold text-lg mb-1">r/{name}</h3>
         </Link>
         
-        <p className="text-sm text-gray-500 mb-2">
+        <p className="text-sm text-muted-foreground mb-2">
           {formatMemberCount(memberCount)} members
         </p>
         
@@ -83,7 +83,7 @@ const CommunityCard = (props: Props) => {
       
       <CardFooter className="p-3 pt-0">
         <Button 
-          className={isJoined ? "w-full bg-white hover:bg-gray-100 text-gray-800 border border-gray-300" : "w-full bg-reddit-primary hover:bg-reddit-hover text-white"}
+          className={isJoined ? "w-full bg-transparent border border-sidebar-border text-foreground hover:bg-sidebar-accent" : "w-full font-bold"}
           onClick={handleToggleJoin}
         >
           {isJoined ? 'Joined' : 'Join'}
