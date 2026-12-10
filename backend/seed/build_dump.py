@@ -7,7 +7,7 @@ It keeps the schema of an existing pg_dump (tables, sequences, indexes, FKs and
 _prisma_migrations rows) and replaces every table's data with the seed content
 in content.py and posts.py.
 
-  python3 build_dump.py <existing_dump.sql> <output.sql>
+  python3 build_dump.py <existing_dump.sql> <output.sql> [seed-data.sql]
 """
 import json
 import random
@@ -279,6 +279,45 @@ header = (
     "-- Every seeded account uses the password: Moonmovement@2026\n--\n\n"
 )
 Path(sys.argv[2]).write_text(header + "\n".join(out_lines) + "\n", encoding="utf-8")
+
+# ── optional data-only file: plain INSERTs for a schema created by Prisma ──
+# Use this when the schema comes from `prisma migrate reset` / `migrate deploy`
+# (keeps Prisma's own migration history) and psql isn't available:
+#   npx prisma db execute --file seed-data.sql --schema prisma/schema.prisma
+if len(sys.argv) > 3:
+    headers = {}
+    for line in src.splitlines():
+        m = copy_re.match(line)
+        if m:
+            headers[m.group(2)] = line[line.index("(") + 1: line.rindex(")")]
+
+    def lit(v):
+        if v is None:
+            return "NULL"
+        if isinstance(v, bool):
+            return "true" if v else "false"
+        if isinstance(v, (int, float)):
+            return repr(v)
+        if isinstance(v, datetime):
+            return f"'{ts(v)}'"
+        return "'" + str(v).replace("'", "''") + "'"
+
+    ORDER = ["User", "Community", "CommunityMember", "SubredditModerator", "Post", "Poll", "PollOption",
+             "PollVote", "Comment", "Vote", "UserActivity", "Startup", "News", "Event", "EventRegistration",
+             "ChatRoom", "ChatRoomUser", "Message", "Friendship"]
+    assert set(ORDER) == set(rows), set(rows) ^ set(ORDER)
+    out = [header.replace("--\n\n", "-- Data only: load into an empty schema created by Prisma migrations.\n--\n\n"),
+           "BEGIN;"]
+    for t in ORDER:
+        cols = headers[t]
+        for i in range(0, len(rows[t]), 200):
+            chunk = rows[t][i:i + 200]
+            vals = ",\n".join("(" + ", ".join(lit(v) for v in r) + ")" for r in chunk)
+            out.append(f'INSERT INTO public."{t}" ({cols}) VALUES\n{vals};')
+    for t in ORDER:
+        out.append(f"SELECT setval(pg_get_serial_sequence('public.\"{t}\"', 'id'), (SELECT max(id) FROM public.\"{t}\"));")
+    out.append("COMMIT;")
+    Path(sys.argv[3]).write_text("\n".join(out) + "\n", encoding="utf-8")
 
 print("Rows per table:")
 for t in sorted(rows):
