@@ -7,7 +7,8 @@ import {
   Calendar, 
   TrendingUp, 
   Users, 
-  MapPin, 
+  MapPin,
+  Map as MapIcon,
   FileText,
   ChevronDown,
 } from 'lucide-react';
@@ -41,11 +42,11 @@ interface Community {
 }
 
 interface City {
-  id: string;
+  slug: string;
   name: string;
   state: string;
-  coordinates?: [number, number];
-  color?: string;
+  count: number;
+  precision: 'city' | 'state';
 }
 
 const LeftSidebar = () => {
@@ -69,10 +70,11 @@ const LeftSidebar = () => {
   const navigationItems = [
     { name: 'Home', path: '/', icon: Home },
     { name: 'Hall of Fame', path: '/unicorns-india', icon: Trophy },
+    { name: 'Startup Map', path: '/map', icon: MapIcon },
     { name: 'Events', path: '/events', icon: Calendar, hasDropdown: true },
     { name: "What's Happening", path: '/news', icon: TrendingUp, hasDropdown: true },
     { name: 'Communities', path: '/communities', icon: Users, hasDropdown: true },
-    { name: 'Cities', path: '/districts', icon: MapPin, hasDropdown: true },
+    { name: 'Cities', path: '/cities', icon: MapPin, hasDropdown: true },
     { name: 'For everything else', path: '/misc', icon: FileText, hasDropdown: true }
   ];
 
@@ -150,10 +152,10 @@ const LeftSidebar = () => {
   const fetchCities = async () => {
     try {
       setLoadingCities(true);
-      const response = await fetch(`${API_BASE_URL}/districts`);
+      const response = await fetch(`${API_BASE_URL}/places`);
       if (response.ok) {
-        const data = await response.json();
-        setCities(data.slice(0, 5));
+        const data: City[] = await response.json();
+        setCities(data.filter((c) => c.precision === 'city').slice(0, 5));
       }
     } catch (error) {
       console.error('Error fetching cities:', error);
@@ -202,8 +204,9 @@ const LeftSidebar = () => {
     },
     Cities: {
       loading: loadingCities,
-      rows: cities.map((c) => ({ key: c.id, label: c.name, meta: c.state, to: `/districts#${c.id}` })),
+      rows: cities.map((c) => ({ key: c.slug, label: c.name, meta: c.count.toLocaleString('en-IN'), to: `/cities/${c.slug}` })),
       empty: 'No cities listed yet',
+      footer: { label: 'All cities', to: '/cities' },
     },
   };
 

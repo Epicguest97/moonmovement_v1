@@ -314,3 +314,35 @@ model PollVote {
 
   @@unique([userId, pollId])
 }
+
+/// One row per company in the startup register (DPIIT Startup India by default).
+/// Separate from `Startup`, which is the hand-curated Hall of Fame.
+model Company {
+  id              Int       @id @default(autoincrement())
+  slug            String    @unique
+  name            String
+  legalName       String?
+  cin             String?   @unique
+  website         String?
+  status          String?
+  industry        String?
+  sector          String?
+  services        String?
+  /// State and city exactly as the source wrote them
+  state           String
+  city            String
+  /// Normalised place key from backend/src/data/places.js
+  placeSlug       String
+  /// "city" when the city matched a known place, "state" when only the state did
+  precision       String    @default("city")
+  dpiitRecognised Boolean   @default(true)
+  source          String    @default("dpiit")
+  sourceAsOf      DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([placeSlug])
+  @@index([state])
+  @@index([industry])
+  @@index([name])
+}

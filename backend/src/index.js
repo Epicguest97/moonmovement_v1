@@ -34,6 +34,9 @@ app.use('/api/community', require('./routes/community'));
 app.use('/api/chat', chatRoutes);
 app.use('/api/events', eventsRoutes);
 app.use('/api/search', require('./routes/search'));
+const { companies: companiesRouter, places: placesRouter } = require('./routes/companies');
+app.use('/api/companies', companiesRouter);
+app.use('/api/places', placesRouter);
 
 // Serve uploaded files from the uploads directory
 const uploadsPath = path.resolve(__dirname, '../uploads');

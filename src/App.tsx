@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from '@/components/ui/sonner';
 import { AuthProvider } from '@/contexts/AuthContext';
@@ -25,6 +25,11 @@ import Search from '@/pages/Search';
 import NotFound from '@/pages/NotFound';
 import ComingSoon from './pages/ComingSoon';
 import ProfileSetup from '@/pages/ProfileSetup';
+import StartupMapPage from '@/pages/StartupMapPage';
+import CitiesIndex from '@/pages/CitiesIndex';
+import CityDetail from '@/pages/CityDetail';
+import Directory from '@/pages/Directory';
+import CompanyDetail from '@/pages/CompanyDetail';
 import './App.css';
 
 const queryClient = new QueryClient();
@@ -53,7 +58,12 @@ function App() {
               <Route path="/chat" element={<Chat />} />
               <Route path="/events" element={<ComingSoon />} />
               <Route path="/events/:id" element={<EventDetail />} />
-              <Route path="/districts" element={<ComingSoon />} />
+              <Route path="/map" element={<StartupMapPage />} />
+              <Route path="/cities" element={<CitiesIndex />} />
+              <Route path="/cities/:slug" element={<CityDetail />} />
+              <Route path="/districts" element={<Navigate to="/cities" replace />} />
+              <Route path="/startups" element={<Directory />} />
+              <Route path="/companies/:slug" element={<CompanyDetail />} />
               <Route path="/u/:username" element={<UserProfile />} />
               <Route path="/search" element={<Search />} />
               <Route path="/misc" element={<ComingSoon />} />
