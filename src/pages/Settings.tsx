@@ -177,7 +177,7 @@ const Settings = () => {
           <Card className="bg-sidebar border-sidebar-border">
             <CardContent className="p-8 text-center">
               <h2 className="text-2xl font-bold mb-4 text-sidebar-foreground">Please Log In</h2>
-              <p className="text-gray-300 mb-4">You need to be logged in to access settings.</p>
+              <p className="text-foreground/75 mb-4">You need to be logged in to access settings.</p>
               <Button 
                 onClick={() => window.location.href = '/auth'}
                 className="bg-sidebar-primary hover:bg-sidebar-primary/90 text-primary-foreground"
@@ -200,16 +200,16 @@ const Settings = () => {
         </div>
 
         <Tabs defaultValue="profile" className="space-y-6">
-          <TabsList className="bg-sidebar border border-sidebar-border">
-            <TabsTrigger value="profile" className="data-[state=active]:bg-sidebar-accent text-sidebar-foreground">
+          <TabsList>
+            <TabsTrigger value="profile">
               <User size={16} className="mr-2" />
               Profile
             </TabsTrigger>
-            <TabsTrigger value="account" className="data-[state=active]:bg-sidebar-accent text-sidebar-foreground">
+            <TabsTrigger value="account">
               <Mail size={16} className="mr-2" />
               Account
             </TabsTrigger>
-            <TabsTrigger value="password" className="data-[state=active]:bg-sidebar-accent text-sidebar-foreground">
+            <TabsTrigger value="password">
               <Lock size={16} className="mr-2" />
               Password
             </TabsTrigger>

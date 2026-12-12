@@ -1,10 +1,10 @@
 import { API_BASE_URL } from '@/config';
 
 import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import MainLayout from '@/components/layout/MainLayout';
-import { Card, CardContent } from '@/components/ui/card';
-import { Building2, Calendar, TrendingUp, MapPin, Users, Globe, DollarSign } from 'lucide-react';
+import { ArrowLeft, MessageSquare } from 'lucide-react';
+import CompanyMark from '@/components/startup/CompanyMark';
 import { Button } from '@/components/ui/button';
 
 interface UnicornCompany {
@@ -21,7 +21,7 @@ interface UnicornCompany {
 }
 
 const StartupDetail = () => {
-  const { startupId } = useParams<{ startupId: string }>();
+  const { id: startupId } = useParams<{ id: string }>();
   const [startup, setStartup] = useState<UnicornCompany | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -53,11 +53,30 @@ const StartupDetail = () => {
     fetchStartup();
   }, [startupId]);
 
+  const backLink = (
+    <Link
+      to="/unicorns-india"
+      className="inline-flex items-center gap-1.5 rounded-md px-1 text-sm text-muted-foreground no-underline transition-colors hover:text-foreground"
+    >
+      <ArrowLeft className="h-4 w-4" />
+      Hall of Fame
+    </Link>
+  );
+
   if (loading) {
     return (
       <MainLayout>
-        <div className="max-w-4xl mx-auto text-center py-12">
-          <p className="text-gray-300">Loading startup details...</p>
+        <div className="space-y-4" aria-busy="true">
+          {backLink}
+          <div className="panel space-y-4 p-6 sm:p-8">
+            <div className="flex items-center gap-4">
+              <div className="h-16 w-16 animate-pulse rounded-lg bg-foreground/10" />
+              <div className="flex-1 space-y-2">
+                <div className="h-7 w-1/3 animate-pulse rounded bg-foreground/10" />
+                <div className="h-4 w-2/3 animate-pulse rounded bg-foreground/10" />
+              </div>
+            </div>
+          </div>
         </div>
       </MainLayout>
     );
@@ -66,149 +85,93 @@ const StartupDetail = () => {
   if (error || !startup) {
     return (
       <MainLayout>
-        <div className="max-w-4xl mx-auto text-center py-12">
-          <h2 className="text-2xl font-bold text-white mb-4">
-            {error ? 'Error loading startup' : 'Startup not found'}
-          </h2>
-          <p className="text-gray-300">
-            {error || 'The startup you\'re looking for doesn\'t exist.'}
-          </p>
-          <Button onClick={() => window.location.reload()} className="mt-4 bg-sidebar-primary hover:bg-sidebar-primary/90">
-            Retry
-          </Button>
+        <div className="space-y-4">
+          {backLink}
+          <div className="panel screentone px-6 py-16 text-center">
+            <h1 className="mb-2 text-2xl">Company not found</h1>
+            <p className="mx-auto mb-6 max-w-sm text-sm text-muted-foreground">
+              It may have been removed from the Hall of Fame, or the link is wrong.
+            </p>
+            <Button asChild>
+              <Link to="/unicorns-india">Back to Hall of Fame</Link>
+            </Button>
+          </div>
         </div>
       </MainLayout>
     );
   }
 
+  const age = new Date().getFullYear() - startup.foundedYear;
+  const facts = [
+    { label: 'Valuation', value: startup.valuation, strong: true },
+    { label: 'Sector', value: startup.sector },
+    { label: 'Headquarters', value: startup.city },
+    { label: 'Founded', value: `${startup.foundedYear} · ${age} ${age === 1 ? 'year' : 'years'} ago` },
+  ];
+
   return (
     <MainLayout>
-      <div className="max-w-4xl mx-auto">
-        <Card className="mb-6 bg-sidebar border-sidebar-border">
-          <CardContent className="p-8">
-            <div className="flex items-start gap-6 mb-6">
-              {startup.logoUrl && (
-                <img 
-                  src={startup.logoUrl} 
-                  alt={`${startup.name} logo`} 
-                  className="w-20 h-20 rounded-lg object-cover"
-                />
-              )}
-              <div className="flex-1">
-                <div className="flex items-center gap-3 mb-2">
-                  <h1 className="text-3xl font-bold text-white">{startup.name}</h1>
-                  {startup.isUnicorn ? (
-                    <span className="bg-sidebar-primary text-sidebar-primary-foreground px-3 py-1 rounded font-medium">
-                      🦄 Unicorn
-                    </span>
-                  ) : (
-                    <span className="bg-yellow-600 text-yellow-100 px-3 py-1 rounded font-medium">
-                      🌟 Soonicorn
-                    </span>
-                  )}
-                </div>
-                <p className="text-gray-300 text-lg mb-4">{startup.description}</p>
-                
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  <div className="flex items-center gap-2">
-                    <DollarSign size={16} className="text-sidebar-primary" />
-                    <div>
-                      <p className="text-xs text-gray-400">Valuation</p>
-                      <p className="text-sidebar-primary font-bold text-lg">{startup.valuation}</p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-center gap-2">
-                    <Building2 size={16} className="text-gray-400" />
-                    <div>
-                      <p className="text-xs text-gray-400">Sector</p>
-                      <p className="text-white font-medium">{startup.sector}</p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-center gap-2">
-                    <MapPin size={16} className="text-gray-400" />
-                    <div>
-                      <p className="text-xs text-gray-400">Location</p>
-                      <p className="text-white font-medium">{startup.city}</p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-center gap-2">
-                    <Calendar size={16} className="text-gray-400" />
-                    <div>
-                      <p className="text-xs text-gray-400">Founded</p>
-                      <p className="text-white font-medium">{startup.foundedYear}</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+      <div className="space-y-4">
+        {backLink}
+
+        <article className="panel relative overflow-hidden">
+          <div aria-hidden className="screentone absolute inset-x-0 top-0 h-24 border-b border-sidebar-border bg-sidebar-accent/60" />
+          <div className="relative px-6 pb-7 pt-12 sm:px-8">
+            <div className="mb-5 rounded-xl border-4 border-sidebar bg-sidebar inline-block">
+              <CompanyMark name={startup.name} sector={startup.sector} logoUrl={startup.logoUrl} size={72} podium={startup.isUnicorn} />
             </div>
-          </CardContent>
-        </Card>
+            <div className="mb-2 flex flex-wrap items-center gap-3">
+              <h1 className="text-[2rem] leading-tight sm:text-[2.4rem]">{startup.name}</h1>
+              <span
+                className={
+                  startup.isUnicorn
+                    ? 'rounded-full bg-primary px-2.5 py-0.5 text-xs font-bold text-primary-foreground'
+                    : 'rounded-full border border-sidebar-border px-2.5 py-0.5 text-xs text-muted-foreground'
+                }
+              >
+                {startup.isUnicorn ? 'Unicorn' : 'Soonicorn'}
+              </span>
+            </div>
+            <p className="max-w-[55ch] text-lg text-foreground/80">{startup.description}</p>
+          </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          <Card className="bg-sidebar border-sidebar-border">
-            <CardContent className="p-6">
-              <h3 className="text-xl font-bold text-white mb-4">Company Overview</h3>
-              <div className="space-y-4">
-                <div>
-                  <h4 className="font-semibold text-gray-300 mb-2">Business Model</h4>
-                  <p className="text-gray-400">
-                    {startup.sector === 'E-commerce' && 'Online marketplace connecting buyers and sellers across multiple categories.'}
-                    {startup.sector === 'EdTech' && 'Technology-driven educational platform offering personalized learning experiences.'}
-                    {startup.sector === 'Fintech' && 'Digital financial services platform offering payments and banking solutions.'}
-                    {startup.sector === 'Food Delivery' && 'On-demand food delivery platform connecting restaurants with customers.'}
-                    {startup.sector === 'Automotive' && 'Digital platform for buying and selling pre-owned vehicles.'}
-                    {startup.sector === 'HealthTech' && 'Digital healthcare platform providing medical services and pharmacy solutions.'}
-                    {startup.sector === 'Social Commerce' && 'Social media-driven commerce platform enabling peer-to-peer selling.'}
-                  </p>
-                </div>
-                
-                <div>
-                  <h4 className="font-semibold text-gray-300 mb-2">Market Position</h4>
-                  <p className="text-gray-400">
-                    {startup.isUnicorn 
-                      ? 'Leading player in the Indian startup ecosystem with proven market dominance.'
-                      : 'Emerging player with strong growth potential in the Indian market.'
-                    }
-                  </p>
-                </div>
+          <dl className="grid grid-cols-2 border-t border-sidebar-border md:grid-cols-4">
+            {facts.map(({ label, value, strong }, i) => (
+              <div
+                key={label}
+                className={
+                  'px-6 py-4 sm:px-8 md:px-6 ' +
+                  (i % 2 === 1 ? 'border-l ' : '') +
+                  (i >= 2 ? 'border-t md:border-t-0 ' : '') +
+                  (i === 2 ? 'md:border-l ' : '') +
+                  'border-sidebar-border'
+                }
+              >
+                <dt className="mb-1 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">{label}</dt>
+                <dd className={strong ? 'font-display text-xl text-primary tabular' : 'font-bold text-foreground'}>{value}</dd>
               </div>
-            </CardContent>
-          </Card>
+            ))}
+          </dl>
+        </article>
 
-          <Card className="bg-sidebar border-sidebar-border">
-            <CardContent className="p-6">
-              <h3 className="text-xl font-bold text-white mb-4">Key Metrics</h3>
-              <div className="space-y-4">
-                <div className="flex justify-between items-center">
-                  <span className="text-gray-300">Company Age</span>
-                  <span className="text-white font-medium">{2025 - startup.foundedYear} years</span>
-                </div>
-                
-                <div className="flex justify-between items-center">
-                  <span className="text-gray-300">Status</span>
-                  <span className="text-white font-medium">
-                    {startup.isUnicorn ? 'Unicorn' : 'Soonicorn'}
-                  </span>
-                </div>
-                
-                <div className="flex justify-between items-center">
-                  <span className="text-gray-300">Valuation Range</span>
-                  <span className="text-white font-medium">
-                    {startup.valuationNumber >= 1 ? '$1B+' : '$500M+'}
-                  </span>
-                </div>
-                
-                <div className="flex justify-between items-center">
-                  <span className="text-gray-300">Market</span>
-                  <span className="text-white font-medium">India</span>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+        <section className="panel flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+          <div>
+            <h2 className="font-sans text-base font-bold">Talk about {startup.name}</h2>
+            <p className="text-sm text-muted-foreground">
+              See what founders are saying, or ask people who've worked there.
+            </p>
+          </div>
+          <Button asChild variant="outline" className="shrink-0 rounded-full">
+            <Link to={`/search?q=${encodeURIComponent(startup.name)}`}>
+              <MessageSquare className="h-4 w-4" />
+              Search discussions
+            </Link>
+          </Button>
+        </section>
+
+        <p className="px-1 text-xs text-muted-foreground">
+          Valuations are approximate, from the latest publicly reported round.
+        </p>
       </div>
     </MainLayout>
   );

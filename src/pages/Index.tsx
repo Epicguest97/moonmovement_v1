@@ -1,6 +1,7 @@
 import { API_BASE_URL } from '@/config';
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
+import TabBar from '@/components/layout/TabBar';
 import MainLayout from '@/components/layout/MainLayout';
 import { PostCard, Post } from '@/components/post/PostCard';
 import CreatePostModal from '@/components/post/CreatePostModal';
@@ -236,27 +237,7 @@ const Index = () => {
         )}
 
         <section className="panel overflow-hidden max-md:rounded-none max-md:border-x-0" aria-label="Posts">
-          <div className="flex items-center gap-1 border-b border-sidebar-border px-2 sm:px-3" role="tablist" aria-label="Sort posts">
-            {sortTabs.map(({ key, label, icon: Icon }) => {
-              const active = sortBy === key;
-              return (
-                <button
-                  key={key}
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => handleSortChange(key)}
-                  className={
-                    'relative flex items-center gap-1.5 px-3 py-3 text-sm transition-colors ' +
-                    (active ? 'font-bold text-foreground' : 'text-muted-foreground hover:text-foreground')
-                  }
-                >
-                  <Icon className={'h-4 w-4 ' + (active ? 'text-primary' : '')} />
-                  {label}
-                  {active && <span className="absolute inset-x-3 -bottom-px h-[3px] rounded-t bg-primary" aria-hidden />}
-                </button>
-              );
-            })}
-          </div>
+          <TabBar tabs={sortTabs} value={sortBy} onChange={handleSortChange} label="Sort posts" />
           {renderFeedBody()}
         </section>
       </div>

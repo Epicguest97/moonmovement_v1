@@ -21,7 +21,7 @@ const LikeButton = ({ score, isLiked, onLike }: LikeButtonProps) => {
     <button 
       className={cn(
         "flex items-center space-x-1 text-xs transition-colors",
-        isLiked ? "text-red-500" : "text-gray-400 hover:text-red-500"
+        isLiked ? "text-destructive" : "text-muted-foreground hover:text-destructive"
       )}
       onClick={onLike}
     >

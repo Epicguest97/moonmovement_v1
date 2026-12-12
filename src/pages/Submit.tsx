@@ -198,7 +198,7 @@ const Submit = () => {
                     >
                       <div className="flex items-center justify-between w-full">
                         <span>r/{community.name}</span>
-                        <span className="text-xs text-gray-400 ml-2">
+                        <span className="text-xs text-muted-foreground ml-2">
                           {community.memberCount} members
                         </span>
                       </div>
@@ -215,11 +215,11 @@ const Submit = () => {
                   placeholder="Title"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="bg-sidebar-accent border-sidebar-border text-sidebar-foreground placeholder:text-gray-400"
+                  className="bg-sidebar-accent border-sidebar-border text-sidebar-foreground placeholder:text-muted-foreground"
                   maxLength={300}
                   required
                 />
-                <div className="text-xs text-gray-500 text-right mt-1">
+                <div className="text-xs text-muted-foreground text-right mt-1">
                   {title.length}/300
                 </div>
               </div>
@@ -231,7 +231,7 @@ const Submit = () => {
                   value={currentTag}
                   onChange={(e) => setCurrentTag(e.target.value)}
                   onKeyDown={handleAddTag}
-                  className="bg-sidebar-accent border-sidebar-border text-sidebar-foreground placeholder:text-gray-400"
+                  className="bg-sidebar-accent border-sidebar-border text-sidebar-foreground placeholder:text-muted-foreground"
                 />
                 {tags.length > 0 && (
                   <div className="flex flex-wrap gap-2 mt-2">
@@ -241,7 +241,7 @@ const Submit = () => {
                         <button
                           type="button"
                           onClick={() => removeTag(tag)}
-                          className="ml-1 hover:text-red-400"
+                          className="ml-1 hover:text-destructive"
                         >
                           <X size={12} />
                         </button>
@@ -257,21 +257,21 @@ const Submit = () => {
                   placeholder="Text (optional)"
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
-                  className="min-h-[200px] resize-y bg-sidebar-accent border-sidebar-border text-sidebar-foreground placeholder:text-gray-400"
+                  className="min-h-[200px] resize-y bg-sidebar-accent border-sidebar-border text-sidebar-foreground placeholder:text-muted-foreground"
                 />
               </div>
 
               {/* Image Upload */}
               <div>
                 <div className="flex items-center gap-2 mb-2">
-                  <ImageIcon size={16} className="text-gray-400" />
-                  <label className="text-sm text-gray-400">Upload Image</label>
+                  <ImageIcon size={16} className="text-muted-foreground" />
+                  <label className="text-sm text-muted-foreground">Upload Image</label>
                 </div>
                 
                 {isUploading && (
                   <div className="text-center py-4">
                     <div className="inline-block animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
-                    <p className="text-sm text-gray-400 mt-2">Processing image...</p>
+                    <p className="text-sm text-muted-foreground mt-2">Processing image...</p>
                   </div>
                 )}
                 
@@ -300,11 +300,11 @@ const Submit = () => {
                           setUploadedFiles([]);
                         }}
                       >
-                        <X className="h-4 w-4 text-white" />
+                        <X className="h-4 w-4 text-foreground" />
                       </button>
                     </div>
                     {uploadedFiles.length > 0 && (
-                      <p className="text-xs text-gray-500 mt-1">
+                      <p className="text-xs text-muted-foreground mt-1">
                         Size: {(uploadedFiles[0].size / 1024 / 1024).toFixed(2)} MB
                       </p>
                     )}
@@ -315,14 +315,14 @@ const Submit = () => {
               {/* Link URL */}
               <div>
                 <div className="flex items-center gap-2 mb-2">
-                  <Link2Icon size={16} className="text-gray-400" />
-                  <label className="text-sm text-gray-400">Link URL (optional)</label>
+                  <Link2Icon size={16} className="text-muted-foreground" />
+                  <label className="text-sm text-muted-foreground">Link URL (optional)</label>
                 </div>
                 <Input
                   placeholder="https://example.com"
                   value={linkUrl}
                   onChange={(e) => setLinkUrl(e.target.value)}
-                  className="bg-sidebar-accent border-sidebar-border text-sidebar-foreground placeholder:text-gray-400"
+                  className="bg-sidebar-accent border-sidebar-border text-sidebar-foreground placeholder:text-muted-foreground"
                   type="url"
                 />
               </div>

@@ -193,7 +193,7 @@ const EventDetail = () => {
                 </Button>
               </div>
 
-              <h1 className="text-3xl font-bold text-white">{event.title}</h1>
+              <h1 className="text-3xl font-bold text-foreground">{event.title}</h1>
 
               <div className="flex items-center text-sm text-muted-foreground">
                 <span>Organized by @{event.organizer.username}</span>
@@ -205,28 +205,28 @@ const EventDetail = () => {
               <div className="flex items-center text-sm">
                 <Calendar className="w-4 h-4 mr-3 text-muted-foreground" />
                 <div>
-                  <div className="font-medium text-white">Date</div>
+                  <div className="font-medium text-foreground">Date</div>
                   <div className="text-muted-foreground">{formatDate(event.eventDate)}</div>
                 </div>
               </div>
               <div className="flex items-center text-sm">
                 <Clock className="w-4 h-4 mr-3 text-muted-foreground" />
                 <div>
-                  <div className="font-medium text-white">Time</div>
+                  <div className="font-medium text-foreground">Time</div>
                   <div className="text-muted-foreground">{event.eventTime}</div>
                 </div>
               </div>
               <div className="flex items-center text-sm">
                 <MapPin className="w-4 h-4 mr-3 text-muted-foreground" />
                 <div>
-                  <div className="font-medium text-white">Location</div>
+                  <div className="font-medium text-foreground">Location</div>
                   <div className="text-muted-foreground">{event.location}</div>
                 </div>
               </div>
               <div className="flex items-center text-sm">
                 <Users className="w-4 h-4 mr-3 text-muted-foreground" />
                 <div>
-                  <div className="font-medium text-white">Attendees</div>
+                  <div className="font-medium text-foreground">Attendees</div>
                   <div className="text-muted-foreground">
                     {event._count.registrations}
                     {event.maxAttendees && ` / ${event.maxAttendees}`}
@@ -237,7 +237,7 @@ const EventDetail = () => {
 
             {/* Description */}
             <div className="space-y-3">
-              <h2 className="text-xl font-semibold text-white">About This Event</h2>
+              <h2 className="text-xl font-semibold text-foreground">About This Event</h2>
               <p className="text-muted-foreground leading-relaxed whitespace-pre-wrap">
                 {event.description}
               </p>
@@ -247,7 +247,7 @@ const EventDetail = () => {
             <div className="border-t border-sidebar-border pt-6">
               <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
                 <div>
-                  <h3 className="font-semibold text-white mb-1">Registration</h3>
+                  <h3 className="font-semibold text-foreground mb-1">Registration</h3>
                   <p className="text-sm text-muted-foreground">
                     {isEventFull ? 'This event is full' : 
                      isPastEvent ? 'This event has ended' :
@@ -293,7 +293,7 @@ const EventDetail = () => {
             {/* Registered Attendees */}
             {event.registrations.length > 0 && (
               <div className="space-y-3">
-                <h3 className="font-semibold text-white">Registered Attendees ({event._count.registrations})</h3>
+                <h3 className="font-semibold text-foreground">Registered Attendees ({event._count.registrations})</h3>
                 <ScrollArea className="h-32 w-full border border-sidebar-border rounded-md p-3">
                   <div className="space-y-2">
                     {event.registrations.map((registration) => (

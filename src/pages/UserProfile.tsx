@@ -187,7 +187,7 @@ const UserProfile = () => {
             <h2 className="text-xl sm:text-2xl font-bold mb-2 text-sidebar-foreground">
               {error === 'User not found' ? 'User Not Found' : 'Error Loading Profile'}
             </h2>
-            <p className="text-gray-300 text-sm sm:text-base">
+            <p className="text-foreground/75 text-sm sm:text-base">
               {error === 'User not found' 
                 ? `The user u/${username} doesn't exist or has deleted their account.`
                 : 'Unable to load the user profile. Please try again later.'
@@ -222,7 +222,7 @@ const UserProfile = () => {
           )}
         </Avatar>
         
-        <h2 className="text-2xl font-bold text-white mb-1 relative z-10">u/{profile.username}</h2>
+        <h2 className="text-2xl font-bold text-foreground mb-1 relative z-10">u/{profile.username}</h2>
         
         {/* Karma display */}
         <div className="flex items-center justify-center gap-2 text-sidebar-primary mb-3">
@@ -231,7 +231,7 @@ const UserProfile = () => {
         </div>
         
         {/* Join date */}
-        <div className="text-sm text-gray-300 flex items-center gap-1 mb-4">
+        <div className="text-sm text-foreground/75 flex items-center gap-1 mb-4">
           <Calendar size={14} />
           <span>Member since {formatDate(profile.createdAt)}</span>
         </div>
@@ -251,7 +251,8 @@ const UserProfile = () => {
             <Button
               onClick={handleAddFriend}
               disabled={addingFriend}
-              className="flex-1 bg-green-600 hover:bg-green-700"
+              variant="outline"
+              className="flex-1"
               size="sm"
             >
               <UserPlus size={16} className="mr-2" />
@@ -274,15 +275,15 @@ const UserProfile = () => {
       {/* User Bio */}
       {profile.bio && (
         <div className="p-4 border-b border-sidebar-border">
-          <h3 className="font-medium text-white mb-2">About</h3>
-          <p className="text-gray-300 text-sm">{profile.bio}</p>
+          <h3 className="font-medium text-foreground mb-2">About</h3>
+          <p className="text-foreground/75 text-sm">{profile.bio}</p>
         </div>
       )}
       
       {/* Location if available */}
       {profile.location && (
         <div className="p-4 border-b border-sidebar-border">
-          <div className="flex items-center gap-2 text-gray-300">
+          <div className="flex items-center gap-2 text-foreground/75">
             <MapPin size={16} />
             <span>{profile.location}</span>
           </div>
@@ -291,28 +292,28 @@ const UserProfile = () => {
       
       {/* Stats */}
       <div className="p-4">
-        <h3 className="font-medium text-white mb-3">Stats</h3>
+        <h3 className="font-medium text-foreground mb-3">Stats</h3>
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-gray-300">
+            <div className="flex items-center gap-2 text-foreground/75">
               <MessageSquare size={16} />
               <span>Posts</span>
             </div>
-            <span className="font-medium text-white">{profile._count.posts}</span>
+            <span className="font-medium text-foreground">{profile._count.posts}</span>
           </div>
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-gray-300">
+            <div className="flex items-center gap-2 text-foreground/75">
               <MessageSquare size={16} />
               <span>Comments</span>
             </div>
-            <span className="font-medium text-white">{profile._count.comments}</span>
+            <span className="font-medium text-foreground">{profile._count.comments}</span>
           </div>
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-gray-300">
+            <div className="flex items-center gap-2 text-foreground/75">
               <Users size={16} />
               <span>Communities</span>
             </div>
-            <span className="font-medium text-white">{profile._count.communityMemberships}</span>
+            <span className="font-medium text-foreground">{profile._count.communityMemberships}</span>
           </div>
         </div>
       </div>
@@ -320,7 +321,7 @@ const UserProfile = () => {
       {/* Communities */}
       {profile.communityMemberships.length > 0 && (
         <div className="p-4 border-t border-sidebar-border">
-          <h3 className="font-medium text-white mb-3">Active In</h3>
+          <h3 className="font-medium text-foreground mb-3">Active In</h3>
           <div className="space-y-2">
             {profile.communityMemberships.slice(0, 5).map((membership) => (
               <div 
@@ -329,9 +330,9 @@ const UserProfile = () => {
                 onClick={() => navigate(`/r/${membership.community.name}`)}
               >
                 <div className="w-6 h-6 rounded-full bg-sidebar-primary flex items-center justify-center">
-                  <span className="text-xs font-bold text-white">r/</span>
+                  <span className="text-xs font-bold text-foreground">r/</span>
                 </div>
-                <span className="text-gray-300 hover:text-white">
+                <span className="text-foreground/75 hover:text-foreground">
                   r/{membership.community.name}
                 </span>
               </div>
@@ -357,16 +358,14 @@ const UserProfile = () => {
     >
       <div className="bg-sidebar border border-sidebar-border rounded-lg p-4 mb-6">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="bg-sidebar-accent/20 w-full grid grid-cols-2">
+          <TabsList>
             <TabsTrigger 
-              value="posts" 
-              className="data-[state=active]:bg-sidebar-primary data-[state=active]:text-primary-foreground"
+              value="posts"
             >
               Posts ({profile.posts.length})
             </TabsTrigger>
             <TabsTrigger 
-              value="comments" 
-              className="data-[state=active]:bg-sidebar-primary data-[state=active]:text-primary-foreground"
+              value="comments"
             >
               Comments ({profile.comments.length})
             </TabsTrigger>
@@ -378,13 +377,13 @@ const UserProfile = () => {
                 {profile.posts.map((post) => (
                   <Card key={post.id} className="bg-sidebar-accent/20 border-sidebar-border overflow-hidden">
                     <CardContent className="p-4">
-                      <h3 className="font-semibold text-white text-lg mb-2">{post.title}</h3>
+                      <h3 className="font-semibold text-foreground text-lg mb-2">{post.title}</h3>
                       {post.content && (
-                        <p className="text-gray-300 mb-4 line-clamp-3">{post.content}</p>
+                        <p className="text-foreground/75 mb-4 line-clamp-3">{post.content}</p>
                       )}
-                      <div className="flex items-center justify-between text-xs text-gray-400">
+                      <div className="flex items-center justify-between text-xs text-muted-foreground">
                         <div className="flex items-center gap-2">
-                          <Badge variant="outline" className="border-sidebar-border text-gray-300">
+                          <Badge variant="outline" className="border-sidebar-border text-foreground/75">
                             r/{post.subreddit}
                           </Badge>
                           <span>{formatDate(post.createdAt)}</span>
@@ -401,7 +400,7 @@ const UserProfile = () => {
                 ))}
               </div>
             ) : (
-              <div className="text-center py-8 text-gray-400">
+              <div className="text-center py-8 text-muted-foreground">
                 <MessageSquare size={48} className="mx-auto mb-4 opacity-50" />
                 <p>{isCurrentUser ? "You haven't posted anything yet." : "No posts yet."}</p>
               </div>
@@ -418,18 +417,18 @@ const UserProfile = () => {
                         <div className="text-sm text-sidebar-primary">
                           r/{comment.post.subreddit}
                         </div>
-                        <div className="text-xs text-gray-500">{formatDate(comment.createdAt)}</div>
+                        <div className="text-xs text-muted-foreground">{formatDate(comment.createdAt)}</div>
                       </div>
-                      <h4 className="font-medium text-gray-200 mb-2">
+                      <h4 className="font-medium text-foreground/90 mb-2">
                         Re: {comment.post.title}
                       </h4>
-                      <p className="text-gray-300 text-sm">{comment.content}</p>
+                      <p className="text-foreground/75 text-sm">{comment.content}</p>
                     </CardContent>
                   </Card>
                 ))}
               </div>
             ) : (
-              <div className="text-center py-8 text-gray-400">
+              <div className="text-center py-8 text-muted-foreground">
                 <MessageSquare size={48} className="mx-auto mb-4 opacity-50" />
                 <p>{isCurrentUser ? "You haven't commented yet." : "No comments yet."}</p>
               </div>

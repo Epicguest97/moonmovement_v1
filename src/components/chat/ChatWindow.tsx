@@ -134,9 +134,9 @@ const ChatWindow = ({ room, currentUserId, onMessageSent, onBack, isMobile = fal
   };
 
   return (
-    <div className="h-full flex flex-col bg-black">
+    <div className="h-full flex flex-col bg-background">
       {/* Chat Header */}
-      <div className={`p-4 border-b border-gray-800 ${isMobile ? 'bg-black' : 'bg-black'}`}>
+      <div className={`p-4 border-b border-border bg-background`}>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             {isMobile && onBack && (
@@ -144,29 +144,29 @@ const ChatWindow = ({ room, currentUserId, onMessageSent, onBack, isMobile = fal
                 variant="ghost" 
                 size="sm" 
                 onClick={onBack}
-                className="text-white hover:bg-white/10"
+                className="text-foreground hover:bg-accent"
               >
                 <ArrowLeft size={20} />
               </Button>
             )}
             <div className="flex items-center gap-3">
               <div className="relative">
-                <div className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold bg-gray-800 text-white`}>
+                <div className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold bg-secondary text-foreground`}>
                   {getRoomName().charAt(0).toUpperCase()}
                 </div>
                 {!room.isGroup && (() => {
                   const otherUser = room.users.find(u => u.user.id !== currentUserId);
                   return otherUser?.user.isOnline && (
-                    <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-black"></div>
+                    <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-background"></div>
                   );
                 })()}
               </div>
               <div>
-                <h3 className="font-semibold text-white text-lg">
+                <h3 className="font-semibold text-foreground text-lg">
                   {getRoomName()}
                 </h3>
                 {!room.isGroup && (
-                  <p className="text-sm text-white/80">
+                  <p className="text-sm text-foreground/80">
                     {getOtherUserStatus()}
                   </p>
                 )}
@@ -176,7 +176,7 @@ const ChatWindow = ({ room, currentUserId, onMessageSent, onBack, isMobile = fal
           <Button 
             variant="ghost" 
             size="sm"
-            className="text-white hover:bg-white/10"
+            className="text-foreground hover:bg-accent"
           >
             <MoreVertical size={16} />
           </Button>
@@ -184,9 +184,9 @@ const ChatWindow = ({ room, currentUserId, onMessageSent, onBack, isMobile = fal
       </div>
       
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto p-3 space-y-3 bg-black">
+      <div className="flex-1 overflow-y-auto p-3 space-y-3 bg-background">
         {loading ? (
-          <div className="text-center text-gray-400 py-8">Loading messages...</div>
+          <div className="text-center text-muted-foreground py-8">Loading messages...</div>
         ) : (
           <>
             {messages.map((message) => (
@@ -198,16 +198,16 @@ const ChatWindow = ({ room, currentUserId, onMessageSent, onBack, isMobile = fal
                   <div
                     className={`px-4 py-2 rounded-2xl ${
                       message.sender.id === currentUserId
-                        ? 'bg-gray-800 text-white rounded-br-md'
-                        : 'bg-gray-900 text-white rounded-bl-md'
+                        ? 'bg-secondary text-foreground rounded-br-md'
+                        : 'bg-background text-foreground rounded-bl-md'
                     }`}
                   >
                     {message.sender.id !== currentUserId && room.isGroup && (
-                      <p className="text-xs text-gray-400 mb-1 font-medium">{message.sender.username}</p>
+                      <p className="text-xs text-muted-foreground mb-1 font-medium">{message.sender.username}</p>
                     )}
                     <p className="text-sm leading-relaxed">{message.content}</p>
                     <p className={`text-xs mt-1 ${
-                      message.sender.id === currentUserId ? 'text-white/70' : 'text-gray-400'
+                      message.sender.id === currentUserId ? 'text-foreground/70' : 'text-muted-foreground'
                     }`}>
                       {formatDistanceToNow(new Date(message.createdAt), { addSuffix: true })}
                     </p>
@@ -221,20 +221,20 @@ const ChatWindow = ({ room, currentUserId, onMessageSent, onBack, isMobile = fal
       </div>
 
       {/* Message Input */}
-      <div className="p-3 border-t border-gray-800 bg-black">
+      <div className="p-3 border-t border-border bg-background">
         <form onSubmit={sendMessage} className="flex gap-2 items-end">
           <Input
             value={newMessage}
             onChange={(e) => setNewMessage(e.target.value)}
             placeholder="Type a message..."
-            className="flex-1 bg-gray-800 border-0 rounded-full px-4 py-3 text-white resize-none"
+            className="flex-1 bg-secondary border-0 rounded-full px-4 py-3 text-foreground resize-none"
             disabled={sending}
             style={{ minHeight: '44px' }}
           />
           <Button
             type="submit"
             disabled={!newMessage.trim() || sending}
-            className="bg-gray-800 hover:bg-gray-700 rounded-full w-12 h-12 p-0"
+            className="bg-secondary hover:bg-accent rounded-full w-12 h-12 p-0"
           >
             <Send size={18} />
           </Button>

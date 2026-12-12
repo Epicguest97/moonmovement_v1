@@ -3,54 +3,58 @@
 @tailwind utilities;
 
 /*
-  MoonMovement — "manga panels under a night sky"
-  Night #15132B · Panel #1F1C3D · Raise #2A2650 · Ink line #3A3566
-  Paper #ECE8FA · Mist #9C97C4 · Moonlight #FFD447 · Akane #FF5D73
+  MoonMovement — "manga panels, sumi ink, moonlight"
+  Sumi #131210 · Panel #1B1A18 · Raise #252421 · Rule #383530
+  Washi #F0EBE1 · Ash #A39E94 · Moonlight #FFD447 · Shu (vermilion) #E8553D
+  Warm near-blacks like ink on paper; gold is the only loud colour.
 */
 @layer base {
   :root,
   .dark {
-    --background: 245 39% 12%;
-    --foreground: 253 64% 95%;
+    --background: 40 7% 7%;
+    --foreground: 40 33% 91%;
 
-    --card: 245 37% 17%;
-    --card-foreground: 253 64% 95%;
+    --card: 40 5% 10%;
+    --card-foreground: 40 33% 91%;
 
-    --popover: 245 37% 17%;
-    --popover-foreground: 253 64% 95%;
+    --popover: 40 5% 11%;
+    --popover-foreground: 40 33% 91%;
 
     --primary: 46 100% 64%;
-    --primary-foreground: 245 39% 12%;
+    --primary-foreground: 40 10% 7%;
 
-    --secondary: 246 36% 23%;
-    --secondary-foreground: 253 64% 95%;
+    --secondary: 40 4% 14%;
+    --secondary-foreground: 40 33% 91%;
 
-    --muted: 246 36% 23%;
-    --muted-foreground: 247 28% 68%;
+    --muted: 40 4% 14%;
+    --muted-foreground: 40 6% 61%;
 
-    --accent: 246 36% 23%;
-    --accent-foreground: 253 64% 95%;
+    --accent: 40 4% 15%;
+    --accent-foreground: 40 33% 91%;
 
-    --destructive: 352 100% 68%;
-    --destructive-foreground: 245 39% 12%;
+    --destructive: 9 79% 57%;
+    --destructive-foreground: 40 33% 96%;
 
-    --border: 246 32% 30%;
-    --input: 246 32% 30%;
+    /* shu: vermilion, the secondary accent (live dots, hot badges, beacons) */
+    --shu: 9 79% 57%;
+
+    --border: 38 6% 20%;
+    --input: 38 6% 20%;
     --ring: 46 100% 64%;
 
     --radius: 0.625rem;
 
-    --sidebar-background: 245 37% 17%;
-    --sidebar-foreground: 253 64% 95%;
+    --sidebar-background: 40 5% 10%;
+    --sidebar-foreground: 40 33% 91%;
     --sidebar-primary: 46 100% 64%;
-    --sidebar-primary-foreground: 245 39% 12%;
-    --sidebar-accent: 246 36% 23%;
-    --sidebar-accent-foreground: 253 64% 95%;
-    --sidebar-border: 246 32% 30%;
+    --sidebar-primary-foreground: 40 10% 7%;
+    --sidebar-accent: 40 4% 14%;
+    --sidebar-accent-foreground: 40 33% 91%;
+    --sidebar-border: 38 6% 20%;
     --sidebar-ring: 46 100% 64%;
 
     /* panel shadow: hard offset, like a comic frame */
-    --panel-shadow: 4px 4px 0 0 hsl(246 45% 6%);
+    --panel-shadow: 4px 4px 0 0 hsl(40 12% 3%);
     --header-h: 4rem;
   }
 }
@@ -126,7 +130,7 @@
   }
 
   .post-card:hover {
-    background-color: hsl(246 36% 20%);
+    background-color: hsl(40 5% 12%);
   }
 }
 

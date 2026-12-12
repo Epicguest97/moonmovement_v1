@@ -5,7 +5,17 @@ import { MOON_PHASES, MoonPhase } from '@/components/brand/MoonPhase';
 /** Brand side of the auth screen: one quiet statement and the moon cycle. */
 const AuthAside = () => (
   <div className="relative hidden min-h-screen flex-col justify-between overflow-hidden border-r border-sidebar-border bg-sidebar p-10 md:flex md:w-1/2 lg:w-3/5 lg:p-14">
-    <div className="screentone pointer-events-none absolute inset-0" aria-hidden />
+    <img
+      src="/art/launch.svg"
+      alt=""
+      aria-hidden
+      className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+      style={{ objectPosition: '75% center' }}
+    />
+    <div
+      aria-hidden
+      className="pointer-events-none absolute inset-0 bg-gradient-to-r from-sidebar via-sidebar/70 to-sidebar/10"
+    />
     <Logo className="relative" />
 
     <div className="relative max-w-lg">

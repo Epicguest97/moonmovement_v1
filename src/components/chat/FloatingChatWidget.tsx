@@ -118,7 +118,7 @@ const FloatingChatWidget = () => {
       {!isOpen && (
         <div
           onClick={() => setIsOpen(true)}
-          className="w-16 h-12 bg-black hover:bg-gray-800 cursor-pointer transition-colors shadow-lg flex items-center justify-center text-white font-medium text-sm"
+          className="w-16 h-12 bg-background hover:bg-secondary cursor-pointer transition-colors shadow-lg flex items-center justify-center text-foreground font-medium text-sm"
           style={{ borderRadius: '8px 8px 0 0' }}
         >
           <MessageSquare size={18} className="mr-1" />

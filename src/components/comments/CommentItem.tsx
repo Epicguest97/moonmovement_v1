@@ -122,10 +122,10 @@ const Comment = ({ comment, depth = 0, postId, onReplySubmit, onCommentUpdate }:
       style={{ marginLeft: depth > 0 ? '16px' : '0' }}
     >
       <div className={`pl-2 border-l-2 ${depth % maxDepth === 0 ? 'border-primary' : 
-                      depth % maxDepth === 1 ? 'border-blue-500' : 
-                      depth % maxDepth === 2 ? 'border-green-500' : 
-                      depth % maxDepth === 3 ? 'border-yellow-500' : 
-                      'border-purple-500'}`}>
+                      depth % maxDepth === 1 ? 'border-border' : 
+                      depth % maxDepth === 2 ? 'border-border' : 
+                      depth % maxDepth === 3 ? 'border-border' : 
+                      'border-border'}`}>
         <div className="flex items-center text-xs text-muted-foreground mb-1">
           <Link to={`/u/${comment.author}`} className="font-medium text-foreground hover:underline mr-1">
             u/{comment.author}
@@ -147,7 +147,7 @@ const Comment = ({ comment, depth = 0, postId, onReplySubmit, onCommentUpdate }:
             <button 
               className={cn(
                 "vote-button flex items-center justify-center w-6 h-6 rounded-sm",
-                voteStatus === 'up' ? "text-sidebar-primary" : "text-gray-400 hover:text-gray-200"
+                voteStatus === 'up' ? "text-sidebar-primary" : "text-muted-foreground hover:text-foreground/90"
               )}
               onClick={() => handleVote('up')}
               aria-label="Upvote"
@@ -158,7 +158,7 @@ const Comment = ({ comment, depth = 0, postId, onReplySubmit, onCommentUpdate }:
             <span className={cn(
               "font-medium text-xs px-1",
               voteStatus === 'up' ? "text-sidebar-primary" : 
-              voteStatus === 'down' ? "text-blue-600" : "text-gray-200"
+              voteStatus === 'down' ? "text-primary" : "text-foreground/90"
             )}>
               {formatScore(voteScore)}
             </span>
@@ -166,7 +166,7 @@ const Comment = ({ comment, depth = 0, postId, onReplySubmit, onCommentUpdate }:
             <button 
               className={cn(
                 "vote-button flex items-center justify-center w-6 h-6 rounded-sm",
-                voteStatus === 'down' ? "text-blue-600" : "text-gray-400 hover:text-gray-200"
+                voteStatus === 'down' ? "text-primary" : "text-muted-foreground hover:text-foreground/90"
               )}
               onClick={() => handleVote('down')}
               aria-label="Downvote"

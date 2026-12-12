@@ -160,7 +160,7 @@ const CreateCommunityForm = ({ onCommunityCreated }: CreateCommunityFormProps) =
           </div>
 
           {error && (
-            <div className="text-red-400 text-sm bg-red-900/20 p-2 rounded">
+            <div className="text-destructive text-sm bg-destructive/10 p-2 rounded">
               {error}
             </div>
           )}

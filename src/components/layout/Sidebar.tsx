@@ -58,7 +58,7 @@ const Sidebar = () => {
         </CardHeader>
         <CardContent className="px-0 pt-2 pb-0 bg-sidebar">
           {loading ? (
-            <div className="px-4 py-6 text-center text-gray-400">
+            <div className="px-4 py-6 text-center text-muted-foreground">
               Loading communities...
             </div>
           ) : communities.length > 0 ? (
@@ -67,15 +67,15 @@ const Sidebar = () => {
                 <li key={community.id}>
                   <Link 
                     to={`/r/${community.name}`}
-                    className="flex items-center px-4 py-2 hover:bg-sidebar-accent text-gray-300 hover:text-sidebar-accent-foreground"
+                    className="flex items-center px-4 py-2 hover:bg-sidebar-accent text-foreground/75 hover:text-sidebar-accent-foreground"
                   >
-                    <span className="mr-4 text-sm font-medium text-gray-500">{index + 1}</span>
+                    <span className="mr-4 text-sm font-medium text-muted-foreground">{index + 1}</span>
                     <div className="mr-3 bg-sidebar-primary text-primary-foreground rounded-full w-6 h-6 flex items-center justify-center">
                       r/
                     </div>
                     <div className="flex-1">
                       <p className="text-sm font-medium">r/{community.name}</p>
-                      <p className="text-xs text-gray-500">{formatMemberCount(community.memberCount)} members</p>
+                      <p className="text-xs text-muted-foreground">{formatMemberCount(community.memberCount)} members</p>
                     </div>
                   </Link>
                   {index < communities.length - 1 && <Separator className="bg-sidebar-border" />}
@@ -83,7 +83,7 @@ const Sidebar = () => {
               ))}
             </ul>
           ) : (
-            <div className="px-4 py-6 text-center text-gray-400">
+            <div className="px-4 py-6 text-center text-muted-foreground">
               No communities found
             </div>
           )}
@@ -99,22 +99,22 @@ const Sidebar = () => {
 
       {/* About */}
       <Card className="bg-sidebar border-sidebar-border">
-        <CardHeader className="py-3 px-4 font-medium text-white">
+        <CardHeader className="py-3 px-4 font-medium text-foreground">
           About MoonMovement
         </CardHeader>
-        <CardContent className="px-4 py-2 text-sm text-gray-300">
+        <CardContent className="px-4 py-2 text-sm text-foreground/75">
           <p className="mb-2">Your front page for what's new and trending online!</p>
-          <div className="flex items-center text-xs text-gray-400 mb-2">
+          <div className="flex items-center text-xs text-muted-foreground mb-2">
             <div className="flex items-center mr-4">
-              <span className="font-semibold mr-1 text-gray-300">16.5M</span>
+              <span className="font-semibold mr-1 text-foreground/75">16.5M</span>
               users
             </div>
             <div className="flex items-center">
-              <span className="font-semibold mr-1 text-gray-300">100K</span>
+              <span className="font-semibold mr-1 text-foreground/75">100K</span>
               online
             </div>
           </div>
-          <p className="text-xs text-gray-500">Created Jun 23, 2023</p>
+          <p className="text-xs text-muted-foreground">Created Jun 23, 2023</p>
         </CardContent>
         <Separator className="bg-sidebar-border" />
         <CardFooter className="flex flex-col items-stretch gap-2 px-4 py-3 bg-sidebar">
@@ -152,7 +152,7 @@ const Sidebar = () => {
       </Card>
 
       {/* Footer Links */}
-      <div className="text-xs text-gray-500 px-2">
+      <div className="text-xs text-muted-foreground px-2">
         <div className="flex flex-wrap gap-x-2 gap-y-1 mb-2">
           <Link to="/help" className="hover:underline">Help</Link>
           <Link to="/about" className="hover:underline">About</Link>

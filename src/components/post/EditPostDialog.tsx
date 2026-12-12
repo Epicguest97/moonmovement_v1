@@ -43,12 +43,12 @@ const EditPostDialog = ({ isOpen, onClose, onSave, initialTitle, initialContent 
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="bg-sidebar border-sidebar-border max-w-2xl">
         <DialogHeader>
-          <DialogTitle className="text-white">Edit Post</DialogTitle>
+          <DialogTitle className="text-foreground">Edit Post</DialogTitle>
         </DialogHeader>
         
         <div className="space-y-4">
           <div>
-            <Label htmlFor="title" className="text-gray-300">Title</Label>
+            <Label htmlFor="title" className="text-foreground/75">Title</Label>
             <Input
               id="title"
               value={title}
@@ -59,7 +59,7 @@ const EditPostDialog = ({ isOpen, onClose, onSave, initialTitle, initialContent 
           </div>
           
           <div>
-            <Label htmlFor="content" className="text-gray-300">Content</Label>
+            <Label htmlFor="content" className="text-foreground/75">Content</Label>
             <Textarea
               id="content"
               value={content}
@@ -74,7 +74,7 @@ const EditPostDialog = ({ isOpen, onClose, onSave, initialTitle, initialContent 
           <Button
             variant="ghost"
             onClick={onClose}
-            className="text-gray-400 hover:text-white"
+            className="text-muted-foreground hover:text-foreground"
           >
             Cancel
           </Button>

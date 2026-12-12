@@ -195,24 +195,24 @@ const ModerationPanel = ({ subreddit, userPermissions, community, onCommunityUpd
       </CardHeader>
       <CardContent>
         <Tabs defaultValue="moderators" className="w-full">
-          <TabsList className="bg-sidebar-accent">
-            <TabsTrigger value="moderators" className="data-[state=active]:bg-sidebar text-sidebar-foreground">
+          <TabsList>
+            <TabsTrigger value="moderators">
               <Users size={16} className="mr-2" />
               Moderators
             </TabsTrigger>
             {userPermissions.manageUsers && (
-              <TabsTrigger value="users" className="data-[state=active]:bg-sidebar text-sidebar-foreground">
+              <TabsTrigger value="users">
                 <Shield size={16} className="mr-2" />
                 User Management
               </TabsTrigger>
             )}
             {userPermissions.manageSettings && community && (
-              <TabsTrigger value="settings" className="data-[state=active]:bg-sidebar text-sidebar-foreground">
+              <TabsTrigger value="settings">
                 <Image size={16} className="mr-2" />
                 Community Settings
               </TabsTrigger>
             )}
-            <TabsTrigger value="log" className="data-[state=active]:bg-sidebar text-sidebar-foreground">
+            <TabsTrigger value="log">
               <History size={16} className="mr-2" />
               Moderation Log
             </TabsTrigger>
@@ -292,7 +292,7 @@ const ModerationPanel = ({ subreddit, userPermissions, community, onCommunityUpd
                       <div className="flex items-center justify-between">
                         <div>
                           <div className="text-sidebar-foreground font-medium">u/{mod.user.username}</div>
-                          <div className="text-sm text-gray-400">Added {formatDate(mod.assignedAt)}</div>
+                          <div className="text-sm text-muted-foreground">Added {formatDate(mod.assignedAt)}</div>
                           <div className="flex gap-1 mt-1">
                             {permissions.managePosts && <Badge variant="secondary">Posts</Badge>}
                             {permissions.manageUsers && <Badge variant="secondary">Users</Badge>}
@@ -348,9 +348,9 @@ const ModerationPanel = ({ subreddit, userPermissions, community, onCommunityUpd
                           {action.post && <span className="ml-2">"{action.post.title}"</span>}
                         </div>
                         {action.reason && (
-                          <div className="text-sm text-gray-400 mt-1">Reason: {action.reason}</div>
+                          <div className="text-sm text-muted-foreground mt-1">Reason: {action.reason}</div>
                         )}
-                        <div className="text-xs text-gray-500 mt-1">
+                        <div className="text-xs text-muted-foreground mt-1">
                           {new Date(action.createdAt).toLocaleString()}
                         </div>
                       </div>

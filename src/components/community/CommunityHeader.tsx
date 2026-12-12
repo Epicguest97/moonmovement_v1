@@ -74,7 +74,7 @@ const CommunityHeader = (props: Props) => {
     <div className="mb-4">
       {/* Banner */}
       <div 
-        className="h-20 md:h-32 bg-gradient-to-r from-sidebar-primary to-secondary" 
+        className="h-20 md:h-32 screentone bg-sidebar-accent" 
         style={bannerUrl ? { backgroundImage: `url(${bannerUrl})`, backgroundSize: 'cover', backgroundPosition: 'center' } : {}}
       />
       
@@ -98,13 +98,13 @@ const CommunityHeader = (props: Props) => {
               <h1 className="text-xl md:text-2xl font-bold flex items-center text-sidebar-foreground">
                 r/{name}
               </h1>
-              <p className="text-sm text-gray-400">r/{name}</p>
+              <p className="text-sm text-muted-foreground">r/{name}</p>
             </div>
             
             {/* Action buttons */}
             <div className="flex space-x-2">
               <Button 
-                className={isJoined ? "bg-sidebar-accent text-sidebar-foreground border border-sidebar-border hover:bg-sidebar-border" : "bg-sidebar-primary hover:bg-green-600 text-sidebar-primary-foreground"}
+                className={isJoined ? "bg-sidebar-accent text-sidebar-foreground border border-sidebar-border hover:bg-sidebar-border" : "bg-sidebar-primary hover:bg-sidebar-primary/90 text-sidebar-primary-foreground"}
                 size="sm"
                 onClick={toggleJoin}
               >
@@ -128,12 +128,12 @@ const CommunityHeader = (props: Props) => {
           <div className="flex items-center text-sm mb-3">
             <div className="flex items-center mr-4">
               <span className="font-medium mr-1 text-sidebar-foreground">{formatMemberCount(memberCount)}</span>
-              <span className="text-gray-400">Members</span>
+              <span className="text-muted-foreground">Members</span>
             </div>
             <div className="flex items-center">
               <div className="w-2 h-2 rounded-full bg-green-500 mr-1"></div>
               <span className="font-medium mr-1 text-sidebar-foreground">{formatMemberCount(onlineCount)}</span>
-              <span className="text-gray-400">Online</span>
+              <span className="text-muted-foreground">Online</span>
             </div>
           </div>
           

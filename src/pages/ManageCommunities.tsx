@@ -69,7 +69,7 @@ const ManageCommunities = () => {
       <MainLayout>
         <div className="container mx-auto px-4 py-8">
           <div className="text-center py-8">
-            <p className="text-red-400">Error: {error}</p>
+            <p className="text-destructive">Error: {error}</p>
             <Button onClick={fetchCommunities} className="mt-4 bg-sidebar-primary hover:bg-sidebar-primary/90">
               Retry
             </Button>
@@ -100,7 +100,7 @@ const ManageCommunities = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {communities.length === 0 ? (
                 <div className="col-span-full text-center py-8">
-                  <p className="text-gray-300">No communities found. Create the first one!</p>
+                  <p className="text-foreground/75">No communities found. Create the first one!</p>
                 </div>
               ) : (
                 communities.map(community => (

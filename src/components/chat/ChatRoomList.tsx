@@ -50,7 +50,7 @@ const ChatRoomList = ({ rooms, selectedRoom, onRoomSelect, currentUserId }: Chat
   const getRoomAvatar = (room: ChatRoom) => {
     if (room.isGroup) {
       return (
-        <div className="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center text-white font-semibold text-lg relative">
+        <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-primary-foreground font-semibold text-lg relative">
           <Users size={20} />
         </div>
       );
@@ -61,7 +61,7 @@ const ChatRoomList = ({ rooms, selectedRoom, onRoomSelect, currentUserId }: Chat
       <div className="w-12 h-12 bg-sidebar-primary rounded-full flex items-center justify-center text-primary-foreground font-semibold text-lg relative">
         {name.charAt(0).toUpperCase()}
         {isUserOnline(room) && (
-          <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></div>
+          <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-sidebar"></div>
         )}
       </div>
     );
@@ -110,7 +110,7 @@ const ChatRoomList = ({ rooms, selectedRoom, onRoomSelect, currentUserId }: Chat
       {rooms.map((room) => (
         <div
           key={room.id}
-          className={`p-4 cursor-pointer hover:bg-sidebar-accent transition-colors border-b border-gray-100 last:border-b-0 ${
+          className={`p-4 cursor-pointer hover:bg-sidebar-accent transition-colors border-b border-border last:border-b-0 ${
             selectedRoom?.id === room.id ? 'bg-sidebar-accent' : ''
           }`}
           onClick={() => onRoomSelect(room)}
@@ -127,11 +127,11 @@ const ChatRoomList = ({ rooms, selectedRoom, onRoomSelect, currentUserId }: Chat
                     {getRoomName(room)}
                   </p>
                   {room.isGroup && (
-                    <Users size={14} className="text-gray-400 flex-shrink-0" />
+                    <Users size={14} className="text-muted-foreground flex-shrink-0" />
                   )}
                 </div>
                 {room.messages.length > 0 && (
-                  <p className="text-xs text-gray-500 flex-shrink-0 ml-2">
+                  <p className="text-xs text-muted-foreground flex-shrink-0 ml-2">
                     {getLastMessageTime(room)}
                   </p>
                 )}
@@ -139,11 +139,11 @@ const ChatRoomList = ({ rooms, selectedRoom, onRoomSelect, currentUserId }: Chat
               
               <div className="flex items-center justify-between">
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm text-gray-500 truncate">
+                  <p className="text-sm text-muted-foreground truncate">
                     {getLastMessage(room)}
                   </p>
                   {!room.isGroup && (
-                    <p className="text-xs text-gray-400 truncate">
+                    <p className="text-xs text-muted-foreground truncate">
                       {getRoomSubtitle(room)}
                     </p>
                   )}
@@ -160,7 +160,7 @@ const ChatRoomList = ({ rooms, selectedRoom, onRoomSelect, currentUserId }: Chat
       ))}
       
       {rooms.length === 0 && (
-        <div className="p-8 text-center text-gray-400">
+        <div className="p-8 text-center text-muted-foreground">
           <p className="text-base mb-2">No chats yet</p>
           <p className="text-sm">Start a conversation with someone!</p>
         </div>

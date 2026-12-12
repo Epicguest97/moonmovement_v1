@@ -129,7 +129,7 @@ const PollComponent = ({ poll, postId }: PollComponentProps) => {
       <div className="text-sm text-muted-foreground">
         {totalVotes} vote{totalVotes !== 1 ? 's' : ''}
         {poll.expiresAt && (
-          <span className={isExpired ? 'text-red-400' : ''}>
+          <span className={isExpired ? 'text-destructive' : ''}>
             {' • '}{isExpired ? 'Expired' : 'Expires'} {new Date(poll.expiresAt).toLocaleDateString()}
           </span>
         )}

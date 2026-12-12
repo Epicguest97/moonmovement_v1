@@ -1,9 +1,9 @@
 import { API_BASE_URL } from '@/config';
 import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { Link, useParams, useNavigate } from 'react-router-dom';
+import { toast } from 'sonner';
 import MainLayout from '@/components/layout/MainLayout';
-import { Card, CardContent } from '@/components/ui/card';
-import { Calendar, ExternalLink, Share, ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 // Update the interface to match the actual news API structure
@@ -67,36 +67,42 @@ const NewsDetail = () => {
     fetchNews();
   }, [id]);
 
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    });
-  };
+  const formatDate = (dateString: string) =>
+    new Date(dateString).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 
-  const handleShare = () => {
-    if (navigator.share && newsItem) {
-      navigator.share({
-        title: newsItem.title,
-        url: window.location.href,
-      });
-    } else {
-      navigator.clipboard.writeText(window.location.href);
+  const handleShare = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      toast.success('Link copied');
+    } catch {
+      toast.error("Couldn't copy the link. Copy it from the address bar instead.");
     }
   };
+
+  const backLink = (
+    <Link
+      to="/news"
+      className="inline-flex items-center gap-1.5 rounded-md px-1 text-sm text-muted-foreground no-underline transition-colors hover:text-foreground"
+    >
+      <ArrowLeft className="h-4 w-4" />
+      All news
+    </Link>
+  );
 
   if (loading) {
     return (
       <MainLayout>
-        <div className="space-y-6 w-full max-w-full overflow-x-hidden">
-          {/* Hero Section Skeleton */}
-          <div className="relative rounded-lg overflow-hidden h-[200px]">
-            <div className="absolute inset-0 bg-gradient-to-r from-sidebar-primary to-sidebar-primary/80"></div>
-            <div className="relative z-10 p-6 text-white flex items-center justify-center h-full">
-              <p className="text-lg">Loading news article...</p>
+        <div className="space-y-4" aria-busy="true">
+          {backLink}
+          <article className="panel overflow-hidden">
+            <div className="screentone aspect-[2/1] max-h-80 w-full animate-pulse bg-sidebar-accent" />
+            <div className="space-y-3 p-6 sm:p-8">
+              <div className="h-3 w-40 animate-pulse rounded bg-foreground/10" />
+              <div className="h-8 w-4/5 animate-pulse rounded bg-foreground/10" />
+              <div className="h-8 w-3/5 animate-pulse rounded bg-foreground/10" />
+              <div className="h-4 w-full animate-pulse rounded bg-foreground/10" />
             </div>
-          </div>
+          </article>
         </div>
       </MainLayout>
     );
@@ -105,170 +111,132 @@ const NewsDetail = () => {
   if (error || !newsItem) {
     return (
       <MainLayout>
-        <div className="space-y-6 w-full max-w-full overflow-x-hidden">
-          {/* Hero Section */}
-          <div className="relative rounded-lg overflow-hidden h-[200px]">
-            <div className="absolute inset-0 bg-gradient-to-r from-red-600 to-red-800"></div>
-            <div className="relative z-10 p-6 text-white flex flex-col items-center justify-center h-full">
-              <h2 className="text-2xl font-bold mb-4">News article not found</h2>
-              <p className="text-gray-200 text-center mb-4">
-                {error || "The news article you're looking for doesn't exist or has been removed."}
-              </p>
-              <Button 
-                onClick={() => navigate('/news')} 
-                variant="outline"
-                className="border-white text-white hover:bg-white hover:text-red-600"
-              >
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Back to News
-              </Button>
-            </div>
+        <div className="space-y-4">
+          {backLink}
+          <div className="panel screentone px-6 py-16 text-center">
+            <h1 className="mb-2 text-2xl">This story has drifted off</h1>
+            <p className="mx-auto mb-6 max-w-sm text-sm text-muted-foreground">
+              It may have been removed, or the link is wrong.
+            </p>
+            <Button onClick={() => navigate('/news')}>Back to news</Button>
           </div>
         </div>
       </MainLayout>
     );
   }
 
+  const hasExternal = newsItem.url && /^https?:\/\//.test(newsItem.url);
+
   return (
     <MainLayout>
-      <div className="space-y-6 w-full max-w-full overflow-x-hidden">
-        {/* Hero Section without Title */}
-        <div className="relative rounded-lg overflow-hidden h-[200px]"> {/* Reduced height since there's no title */}
-          {newsItem?.imageUrl ? (
-            <div 
-              className="absolute inset-0 bg-cover bg-center"
-              style={{ backgroundImage: `url(${newsItem.imageUrl})` }}
-            >
-              <div className="absolute inset-0 bg-black/50"></div>
-            </div>
-          ) : (
-            <div className="absolute inset-0 bg-gradient-to-r from-sidebar-primary to-sidebar-primary/80"></div>
-          )}
-          
-          <div className="relative z-10 p-6 text-white flex flex-col justify-between h-full">
-            {/* Back button */}
-            <div className="flex justify-between items-start">
-              <Button 
-                onClick={() => navigate('/news')} 
-                variant="ghost"
-                className="text-white hover:bg-white/20"
-              >
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Back to News
-              </Button>
-              
-              <Button 
-                onClick={handleShare}
-                variant="ghost"
-                className="text-white hover:bg-white/20"
-              >
-                <Share className="w-4 h-4 mr-2" />
-                Share
-              </Button>
-            </div>
-
-            {/* Meta info only - no title */}
-            <div>
-              <div className="flex items-center gap-2 text-sm text-gray-200">
-                <span className="bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full">
-                  {newsItem?.category}
-                </span>
-                <span className="flex items-center gap-1">
-                  <Calendar size={14} />
-                  {newsItem?.publishedAt ? formatDate(newsItem.publishedAt) : ''}
-                </span>
-                <span>Source: {newsItem?.source}</span>
-              </div>
-            </div>
-          </div>
+      <div className="space-y-4">
+        <div className="flex items-center justify-between">
+          {backLink}
+          <Button onClick={handleShare} variant="ghost" size="sm" className="text-muted-foreground">
+            <Share2 className="h-4 w-4" />
+            Share
+          </Button>
         </div>
 
-        {/* News Content with Larger Title */}
-        <div className="bg-sidebar border border-sidebar-border rounded-lg p-6">
-          {/* Title with increased size */}
-          <h1 className="text-5xl font-bold leading-tight text-white mb-8 font-faustina">
-            {newsItem?.title}
-          </h1>
-          
-          {/* Summary */}
-          {newsItem?.summary && (
-            <div className="text-lg text-gray-300 mb-6 font-medium">
-              {newsItem.summary}
-            </div>
+        <article className="panel overflow-hidden">
+          {newsItem.imageUrl && (
+            <figure className="screentone aspect-[2/1] max-h-96 w-full overflow-hidden border-b border-sidebar-border bg-sidebar-accent">
+              <img src={newsItem.imageUrl} alt="" className="h-full w-full object-cover" />
+            </figure>
           )}
-          
-          {/* Content */}
-          <div className="prose prose-invert max-w-none mb-6">
-            {newsItem?.content?.split('\n').map((paragraph, index) => (
-              <p key={index} className="text-gray-300 mb-4 leading-relaxed">
-                {paragraph}
+
+          <div className="p-6 sm:p-9">
+            <p className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+              <span className="rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">
+                {newsItem.category?.replace(/-/g, ' ')}
+              </span>
+              <time dateTime={newsItem.publishedAt}>{formatDate(newsItem.publishedAt)}</time>
+              {newsItem.source && (
+                <>
+                  <span aria-hidden>·</span>
+                  <span>{newsItem.source}</span>
+                </>
+              )}
+            </p>
+
+            <h1 className="mb-5 max-w-[24ch] text-[1.9rem] leading-[1.12] [text-wrap:balance] sm:text-[2.5rem]">
+              {newsItem.title}
+            </h1>
+
+            {newsItem.summary && (
+              <p className="mb-7 max-w-[60ch] border-l-[3px] border-primary pl-4 text-lg leading-relaxed text-foreground/85">
+                {newsItem.summary}
               </p>
-            ))}
-          </div>
-          
-          {/* Action buttons */}
-          <div className="flex items-center justify-between border-t border-sidebar-border pt-4">
-            {newsItem?.url ? (
-              <a 
-                href={newsItem.url} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sidebar-primary hover:underline"
-              >
-                <ExternalLink size={16} />
-                Read the original article
-              </a>
-            ) : (
-              <div></div>
             )}
-            
-            <div className="flex gap-2">
-              <Button 
-                onClick={handleShare}
-                variant="outline" 
-                className="border-sidebar-border bg-transparent text-sidebar-primary hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-              >
-                <Share size={16} className="mr-2" />
-                Share
-              </Button>
+
+            <div className="max-w-[65ch] space-y-4 text-[1.02rem] leading-[1.75] text-foreground/80">
+              {newsItem.content
+                ?.split('\n')
+                .filter((p) => p.trim())
+                .map((paragraph, index) => <p key={index}>{paragraph}</p>)}
             </div>
-          </div>
-          
-          {/* Related News */}
-          {relatedNews.length > 0 && (
-            <div className="mt-8 border-t border-sidebar-border pt-6">
-              <h3 className="text-xl font-bold text-white mb-4">Related Articles</h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {relatedNews.map(news => (
-                  <Card 
-                    key={news.id} 
-                    className="bg-sidebar-accent border-sidebar-border hover:border-sidebar-primary cursor-pointer transition-all duration-200"
-                    onClick={() => navigate(`/news/${news.id}`)}
-                  >
-                    {news.imageUrl && (
-                      <div className="h-32">
-                        <img 
-                          src={news.imageUrl} 
-                          alt={news.title} 
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                    )}
-                    <CardContent className="p-4">
-                      <h4 className="font-bold text-white mb-2 line-clamp-2 text-sm">
-                        {news.title}
-                      </h4>
-                      <div className="flex items-center gap-2 text-xs text-gray-400">
-                        <Calendar size={12} />
-                        {formatDate(news.publishedAt)}
-                      </div>
-                    </CardContent>
-                  </Card>
+
+            {(newsItem.funding || (newsItem.tags && newsItem.tags.length > 0)) && (
+              <div className="mt-7 flex flex-wrap items-center gap-2">
+                {newsItem.funding && (
+                  <span className="rounded-full border border-primary/40 px-2.5 py-0.5 text-xs font-bold text-primary tabular">
+                    {newsItem.funding}
+                  </span>
+                )}
+                {newsItem.tags?.map((t) => (
+                  <span key={t} className="rounded-full bg-sidebar-accent px-2.5 py-0.5 text-xs text-muted-foreground">
+                    #{t}
+                  </span>
                 ))}
               </div>
-            </div>
-          )}
-        </div>
+            )}
+
+            {hasExternal && (
+              <a
+                href={newsItem.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-flex items-center gap-1.5 text-sm font-bold text-primary no-underline hover:underline"
+              >
+                Read the original
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            )}
+          </div>
+        </article>
+
+        {relatedNews.length > 0 && (
+          <section className="panel p-5 sm:p-6" aria-labelledby="related-title">
+            <h2 id="related-title" className="mb-4 font-sans text-base font-bold">
+              More stories
+            </h2>
+            <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
+              {relatedNews.map((news) => (
+                <li key={news.id} className="group relative">
+                  <div className="screentone mb-2.5 aspect-[16/10] overflow-hidden rounded-md border border-sidebar-border bg-sidebar-accent">
+                    {news.imageUrl && (
+                      <img
+                        src={news.imageUrl}
+                        alt=""
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+                      />
+                    )}
+                  </div>
+                  <h3 className="mb-1 line-clamp-2 text-sm font-bold leading-snug">
+                    <Link
+                      to={`/news/${news.id}`}
+                      className="text-foreground no-underline after:absolute after:inset-0 group-hover:text-primary"
+                    >
+                      {news.title}
+                    </Link>
+                  </h3>
+                  <p className="text-xs text-muted-foreground">{formatDate(news.publishedAt)}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
     </MainLayout>
   );

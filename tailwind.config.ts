@@ -26,15 +26,16 @@ export default {
 				foreground: 'hsl(var(--foreground))',
 				reddit: {
 					primary: '#FFD447',
-					secondary: '#8B7CF6',
-					dark: '#15132B',
-					light: '#ECE8FA',
+					secondary: '#E8553D',
+					dark: '#131210',
+					light: '#F0EBE1',
 					hover: '#F5C518',
 				},
-				night: '#15132B',
+				night: '#131210',
 				moon: '#FFD447',
-				akane: '#FF5D73',
-				mist: '#9C97C4',
+				shu: 'hsl(var(--shu))',
+				akane: 'hsl(var(--shu))',
+				mist: '#A39E94',
 				primary: {
 					DEFAULT: 'hsl(var(--primary))',
 					foreground: 'hsl(var(--primary-foreground))'

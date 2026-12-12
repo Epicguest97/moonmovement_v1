@@ -371,26 +371,26 @@ const PostDetail = () => {
         <div className="overflow-hidden border border-sidebar-border rounded-lg md:max-w-3xl md:mx-auto">
           
           <div className="bg-sidebar p-4">
-            <div className="flex items-center text-xs text-gray-400 mb-2 flex-wrap">
-              <Link to={`/r/${post.subreddit}`} className="font-medium text-gray-200 hover:underline mr-1 break-all">
+            <div className="flex items-center text-xs text-muted-foreground mb-2 flex-wrap">
+              <Link to={`/r/${post.subreddit}`} className="font-medium text-foreground/90 hover:underline mr-1 break-all">
                 r/{post.subreddit}
               </Link>
               <span className="mx-1">•</span>
               <span className="break-words">Posted by{" "}</span>
-              <Link to={`/u/${authorName}`} className="hover:underline mx-1 text-gray-400 break-all">
+              <Link to={`/u/${authorName}`} className="hover:underline mx-1 text-muted-foreground break-all">
                 u/{authorName}
               </Link>
               <span className="mx-1">•</span>
               <span className="break-words">{post.timestamp}</span>
             </div>
             
-            <h1 className="text-xl font-semibold mb-3 text-white break-words">{post.title}</h1>
+            <h1 className="text-xl font-semibold mb-3 text-foreground break-words">{post.title}</h1>
             
             <div className="overflow-x-hidden mb-4">
               <PostContent post={post} isDetailView={true} />
             </div>
             
-            <div className="flex items-center justify-between text-xs text-gray-400 mt-3 pt-2">
+            <div className="flex items-center justify-between text-xs text-muted-foreground mt-3 pt-2">
               <div className="flex items-center space-x-4">
                 <LikeButton 
                   score={likeScore}
@@ -409,18 +409,18 @@ const PostDetail = () => {
             </div>
           </div>
           
-          <div className="mx-8 h-[0.5px] bg-gray-700/50"></div>
+          <div className="mx-8 h-[0.5px] bg-accent/60"></div>
           
           <div className="bg-sidebar p-4">
             <CommentBox onSubmit={handleCommentSubmit} />
           </div>
           
-          <div className="mx-8 h-[0.5px] bg-gray-700/50"></div>
+          <div className="mx-8 h-[0.5px] bg-accent/60"></div>
           
           <div className="bg-sidebar p-4">
             {comments.length > 0 ? (
               <>
-                <h3 className="font-medium mb-4 text-white">{comments.length} Comments</h3>
+                <h3 className="font-medium mb-4 text-foreground">{comments.length} Comments</h3>
                 <CommentList 
                   comments={comments} 
                   postId={post.id}
@@ -429,7 +429,7 @@ const PostDetail = () => {
                 />
               </>
             ) : (
-              <div className="text-center py-4 text-gray-400">
+              <div className="text-center py-4 text-muted-foreground">
                 <p>No comments yet. Be the first to comment!</p>
               </div>
             )}

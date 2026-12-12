@@ -14,7 +14,6 @@ import { Search as SearchIcon, User, MessageSquare, Users, Calendar } from 'luci
 interface SearchUser {
   id: number;
   username: string;
-  email: string;
   createdAt: string;
   _count: {
     posts: number;
@@ -50,7 +49,7 @@ interface SearchCommunity {
 const Search = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState(searchParams.get('q') || '');
-  const [activeTab, setActiveTab] = useState('users');
+  const [activeTab, setActiveTab] = useState('posts');
   const [users, setUsers] = useState<SearchUser[]>([]);
   const [posts, setPosts] = useState<SearchPost[]>([]);
   const [communities, setCommunities] = useState<SearchCommunity[]>([]);
@@ -117,7 +116,7 @@ const Search = () => {
           <CardContent className="p-6">
             <form onSubmit={handleSearch} className="flex gap-4">
               <div className="relative flex-1">
-                <SearchIcon className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
+                <SearchIcon className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                 <Input
                   type="text"
                   placeholder="Search users, posts, and communities..."
@@ -135,15 +134,15 @@ const Search = () => {
 
         {query && (
           <Tabs value={activeTab} onValueChange={setActiveTab}>
-            <TabsList className="bg-sidebar border border-sidebar-border mb-6">
-              <TabsTrigger value="users" className="data-[state=active]:bg-sidebar-accent text-sidebar-foreground">
-                Users ({users.length})
-              </TabsTrigger>
-              <TabsTrigger value="posts" className="data-[state=active]:bg-sidebar-accent text-sidebar-foreground">
+            <TabsList className="mb-6">
+              <TabsTrigger value="posts">
                 Posts ({posts.length})
               </TabsTrigger>
-              <TabsTrigger value="communities" className="data-[state=active]:bg-sidebar-accent text-sidebar-foreground">
+              <TabsTrigger value="communities">
                 Communities ({communities.length})
+              </TabsTrigger>
+              <TabsTrigger value="users">
+                People ({users.length})
               </TabsTrigger>
             </TabsList>
 
@@ -164,7 +163,7 @@ const Search = () => {
                             <Link to={`/u/${user.username}`} className="text-lg font-semibold text-sidebar-foreground hover:text-sidebar-primary">
                               u/{user.username}
                             </Link>
-                            <div className="flex items-center gap-4 mt-1 text-sm text-gray-400">
+                            <div className="flex items-center gap-4 mt-1 text-sm text-muted-foreground">
                               <span className="flex items-center gap-1">
                                 <MessageSquare size={14} />
                                 {user._count.posts} posts
@@ -188,7 +187,7 @@ const Search = () => {
                     </Card>
                   ))
                 ) : (
-                  <div className="text-center py-8 text-gray-400">
+                  <div className="text-center py-8 text-muted-foreground">
                     <User size={48} className="mx-auto mb-4 opacity-50" />
                     <p>No users found for "{query}"</p>
                   </div>
@@ -207,12 +206,12 @@ const Search = () => {
                             {post.title}
                           </h3>
                           {post.content && (
-                            <p className="text-gray-300 text-sm mb-3 line-clamp-3">
+                            <p className="text-foreground/75 text-sm mb-3 line-clamp-3">
                               {post.content.substring(0, 200)}...
                             </p>
                           )}
-                          <div className="flex items-center gap-4 text-sm text-gray-400">
-                            <Badge variant="outline" className="border-sidebar-border text-gray-300">
+                          <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                            <Badge variant="outline" className="border-sidebar-border text-foreground/75">
                               r/{post.subreddit}
                             </Badge>
                             <span>by u/{post.author.username}</span>
@@ -225,7 +224,7 @@ const Search = () => {
                     </Card>
                   ))
                 ) : (
-                  <div className="text-center py-8 text-gray-400">
+                  <div className="text-center py-8 text-muted-foreground">
                     <MessageSquare size={48} className="mx-auto mb-4 opacity-50" />
                     <p>No posts found for "{query}"</p>
                   </div>
@@ -243,8 +242,8 @@ const Search = () => {
                           <h3 className="text-lg font-semibold text-sidebar-foreground hover:text-sidebar-primary mb-2">
                             r/{community.name}
                           </h3>
-                          <p className="text-gray-300 text-sm mb-3">{community.description}</p>
-                          <div className="flex items-center gap-4 text-sm text-gray-400">
+                          <p className="text-foreground/75 text-sm mb-3">{community.description}</p>
+                          <div className="flex items-center gap-4 text-sm text-muted-foreground">
                             <span>{community.memberCount} members</span>
                             <span>{community.onlineCount} online</span>
                             <span>Created {formatDate(community.createdAt)}</span>
@@ -254,7 +253,7 @@ const Search = () => {
                     </Card>
                   ))
                 ) : (
-                  <div className="text-center py-8 text-gray-400">
+                  <div className="text-center py-8 text-muted-foreground">
                     <Users size={48} className="mx-auto mb-4 opacity-50" />
                     <p>No communities found for "{query}"</p>
                   </div>

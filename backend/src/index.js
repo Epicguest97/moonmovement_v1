@@ -33,6 +33,7 @@ app.use('/api/startups', require('./routes/startups'));
 app.use('/api/community', require('./routes/community'));
 app.use('/api/chat', chatRoutes);
 app.use('/api/events', eventsRoutes);
+app.use('/api/search', require('./routes/search'));
 
 // Serve uploaded files from the uploads directory
 const uploadsPath = path.resolve(__dirname, '../uploads');

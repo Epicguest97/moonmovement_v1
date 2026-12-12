@@ -1,4 +1,5 @@
 import { API_BASE_URL } from '@/config';
+import Logo from '@/components/brand/Logo';
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -83,26 +84,36 @@ const ProfileSetupForm = () => {
   };
 
   return (
-    <div className="relative h-screen w-full overflow-hidden">
-      {/* Full-screen background */}
-      <div className="absolute inset-0 bg-cover bg-center" style={{ 
-        backgroundImage: "url('/setupprofile.jpeg')",
-        backgroundSize: 'cover'
-      }} />
-      
-      {/* Content overlay */}
-      <div className="relative z-10 flex h-full w-full">
-        {/* Left side - Text area */}
-        <div className="hidden md:flex md:w-3/5 items-center justify-center p-8">
-          {/* You could add some welcome text or graphics here */}
+    <div className="flex min-h-screen w-full bg-background">
+      {/* Brand side: the launch scene */}
+      <aside className="relative hidden overflow-hidden border-r border-sidebar-border md:flex md:w-1/2 lg:w-3/5">
+        <img
+          src="/art/launch.svg"
+          alt=""
+          aria-hidden
+          className="absolute inset-0 h-full w-full object-cover"
+          style={{ objectPosition: '70% center' }}
+        />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-background/80 via-transparent to-background/70" />
+        <div className="relative flex w-full flex-col justify-between p-10 lg:p-14">
+          <Logo />
+          <div className="max-w-md">
+            <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.22em] text-primary">Step 2 of 2</p>
+            <h1 className="text-[2.4rem] leading-[1.08] lg:text-[3rem]">Tell the community who's building.</h1>
+            <p className="mt-4 text-foreground/75">
+              A name, a line about what you're working on and your city. That's enough for people nearby to find you.
+            </p>
+          </div>
         </div>
-        
-        {/* Right side - Profile setup form */}
-        <div className="w-full md:w-2/5 flex items-center justify-center py-12 px-4 md:px-8">
-          <Card className="w-full max-w-md bg-sidebar/90 border-sidebar-border backdrop-blur-sm max-h-[85vh] overflow-y-auto">
+      </aside>
+
+      {/* Form side */}
+      <div className="relative z-10 flex w-full">
+        <div className="flex w-full items-center justify-center px-4 py-12 md:px-8">
+          <Card className="panel w-full max-w-md border-sidebar-border bg-sidebar">
             <CardHeader className="text-center">
-              <CardTitle className="text-2xl font-bold text-white">Complete Your Profile</CardTitle>
-              <CardDescription className="text-gray-400">
+              <CardTitle className="text-2xl font-bold text-foreground">Complete your profile</CardTitle>
+              <CardDescription className="text-muted-foreground">
                 Let's set up your profile before you start exploring
               </CardDescription>
             </CardHeader>
@@ -110,32 +121,32 @@ const ProfileSetupForm = () => {
               <form onSubmit={handleSubmit} className="space-y-4">
                 {/* Name field */}
                 <div className="space-y-2">
-                  <Label htmlFor="name" className="text-white">Full Name</Label>
+                  <Label htmlFor="name" className="text-foreground">Full Name</Label>
                   <Input
                     id="name"
                     type="text"
                     placeholder="Your full name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="bg-sidebar-accent border-sidebar-border text-white"
+                    className="bg-sidebar-accent border-sidebar-border text-foreground"
                   />
                 </div>
                 
                 {/* Bio field */}
                 <div className="space-y-2">
-                  <Label htmlFor="bio" className="text-white">Bio</Label>
+                  <Label htmlFor="bio" className="text-foreground">Bio</Label>
                   <Textarea
                     id="bio"
                     placeholder="Tell us about yourself..."
                     value={bio}
                     onChange={(e) => setBio(e.target.value)}
-                    className="bg-sidebar-accent border-sidebar-border text-white min-h-[80px]"
+                    className="bg-sidebar-accent border-sidebar-border text-foreground min-h-[80px]"
                   />
                 </div>
 
                 {/* Profile photo upload */}
                 <div className="space-y-2">
-                  <Label htmlFor="profilePhoto" className="text-white">Profile Photo</Label>
+                  <Label htmlFor="profilePhoto" className="text-foreground">Profile Photo</Label>
                   <div className="flex items-center gap-4">
                     {profilePhotoPreview && (
                       <div className="w-16 h-16 rounded-full overflow-hidden">
@@ -151,26 +162,26 @@ const ProfileSetupForm = () => {
                       type="file"
                       accept="image/*"
                       onChange={handleProfilePhotoChange}
-                      className="bg-sidebar-accent border-sidebar-border text-white"
+                      className="bg-sidebar-accent border-sidebar-border text-foreground"
                     />
                   </div>
                 </div>
 
-                {error && <div className="text-red-500 text-sm">{error}</div>}
+                {error && <div className="text-destructive text-sm">{error}</div>}
                 
                 <Button 
                   type="submit" 
                   className="w-full bg-sidebar-primary hover:bg-sidebar-primary/90"
                   disabled={isLoading}
                 >
-                  {isLoading ? 'Creating profile...' : 'Complete Profile Setup'}
+                  {isLoading ? 'Saving…' : 'Finish setup'}
                 </Button>
                 
                 <div className="text-center">
                   <Button
                     variant="ghost" 
                     onClick={() => navigate('/')}
-                    className="text-gray-400 hover:text-white text-sm"
+                    className="text-muted-foreground hover:text-foreground text-sm"
                   >
                     Skip for now
                   </Button>

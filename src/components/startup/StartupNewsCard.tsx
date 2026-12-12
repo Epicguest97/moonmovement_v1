@@ -35,7 +35,7 @@ const StartupNewsCard = ({ news }: StartupNewsCardProps) => {
           )}
           
           <CardContent className={`flex-1 p-4 sm:p-6 ${news.imageUrl ? 'md:w-2/3' : 'w-full'}`}>
-            <div className="flex flex-wrap items-center gap-2 text-xs text-gray-400 mb-3">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground mb-3">
               <span className="bg-sidebar-primary text-sidebar-primary-foreground px-2 py-1 rounded text-xs font-medium">
                 {news.category}
               </span>
@@ -44,23 +44,23 @@ const StartupNewsCard = ({ news }: StartupNewsCardProps) => {
                 {news.publishedAt}
               </span>
               {news.funding && (
-                <span className="flex items-center gap-1 text-green-400">
+                <span className="flex items-center gap-1 text-primary">
                   <TrendingUp size={12} />
                   {news.funding}
                 </span>
               )}
             </div>
             
-            <h3 className="text-lg sm:text-xl font-bold mb-2 text-white hover:text-sidebar-primary cursor-pointer">
+            <h3 className="text-lg sm:text-xl font-bold mb-2 text-foreground hover:text-sidebar-primary cursor-pointer">
               {news.title}
             </h3>
             
             <div className="flex items-center gap-2 mb-3">
-              <Building2 size={16} className="text-gray-400" />
-              <span className="text-sm font-medium text-gray-300">{news.company}</span>
+              <Building2 size={16} className="text-muted-foreground" />
+              <span className="text-sm font-medium text-foreground/75">{news.company}</span>
             </div>
             
-            <p className="text-sm text-gray-300 mb-4 line-clamp-3 sm:line-clamp-2">{news.summary}</p>
+            <p className="text-sm text-foreground/75 mb-4 line-clamp-3 sm:line-clamp-2">{news.summary}</p>
             
             <div className="flex flex-wrap gap-1 sm:gap-2 mb-4">
               {news.tags && news.tags.map((tag, index) => (

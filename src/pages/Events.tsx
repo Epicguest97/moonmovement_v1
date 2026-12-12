@@ -1,10 +1,10 @@
 import { API_BASE_URL } from '@/config';
 
 import React, { useState, useEffect } from 'react';
-import { Calendar, MapPin, Users, Clock, Plus, Search } from 'lucide-react';
+import { Calendar, Plus } from 'lucide-react';
 import MainLayout from '@/components/layout/MainLayout';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import PageHero from '@/components/layout/PageHero';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 import CreateEventDialog from '@/components/events/CreateEventDialog';
@@ -126,101 +126,32 @@ const Events = () => {
            event.category.toLowerCase().includes(query);
   });
 
-  if (loading) {
-    return (
-      <MainLayout>
-        <div className="space-y-6 w-full max-w-full overflow-x-hidden">
-          {/* Hero Section Skeleton */}
-          <div className="relative rounded-lg overflow-hidden h-[350px]">
-            <div 
-              className="absolute inset-0 bg-cover bg-center"
-              style={{
-                backgroundImage: 'url(/events.jpeg)',
-                backgroundPosition: 'center 30%'
-              }}
-            >
-            </div>
-            <div className="relative z-10 p-8 text-white h-full flex flex-col justify-between">
-              <div className="absolute top-6 right-6 flex gap-4 animate-pulse">
-                <div className="text-center bg-sidebar/60 backdrop-blur-sm border border-sidebar-border/50 rounded-lg px-3 py-2">
-                  <div className="h-6 bg-white/20 rounded w-12 mb-1"></div>
-                  <div className="h-4 bg-white/20 rounded w-16"></div>
-                </div>
-              </div>
-              
-              <div className="w-full">
-                <div className="h-10 bg-white/20 rounded-full animate-pulse"></div>
-              </div>
-            </div>
-          </div>
-          
-          <div className="text-center">
-            <p className="text-gray-300">Loading events...</p>
-          </div>
-        </div>
-      </MainLayout>
-    );
-  }
-
   return (
     <MainLayout>
-      <div className="space-y-6 w-full max-w-full overflow-x-hidden">
-        {/* Hero Section */}
-        <div className="relative rounded-lg overflow-hidden h-[350px]">
-          <div 
-            className="absolute inset-0 bg-cover bg-center"
-            style={{
-              backgroundImage: 'url(/events.jpeg)',
-              backgroundPosition: 'center 30%'
-            }}
-          >
-          </div>
-          <div className="relative z-10 p-6 pb-5 text-white flex flex-col justify-end h-full">
-            {/* Stats in top right */}
-            <div className="absolute top-6 right-6 flex gap-4">
-              <div className="text-center bg-sidebar/60 hover:bg-sidebar/80 backdrop-blur-sm border border-sidebar-border/50 rounded-lg px-3 py-2 transition-all duration-300">
-                <div className="text-lg font-bold text-green-400">{events.length}</div>
-                <div className="text-xs text-gray-200 flex items-center gap-1">
-                  <Calendar className="w-3 h-3" />
-                  Events
-                </div>
-              </div>
-            </div>
-
-            {/* Full Width Glassy Search bar */}
-            <div className="w-full">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-300 w-4 h-4" />
-                <Input 
-                  placeholder="Search events..." 
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="bg-sidebar/60 hover:bg-sidebar/80 border-sidebar-border/50 text-white placeholder:text-gray-300 rounded-full px-4 py-2 text-sm backdrop-blur-sm w-full pl-10"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Search Results Info */}
-        {searchQuery && (
-          <div className="bg-sidebar/30 border border-sidebar-border rounded-lg p-4">
-            <p className="text-foreground break-words">
-              Showing results for: <span className="font-semibold break-all">"{searchQuery}"</span>
-              {filteredEvents.length > 0 && (
-                <span className="text-muted-foreground ml-2">({filteredEvents.length} results)</span>
-              )}
-            </p>
-          </div>
-        )}
+      <div className="w-full max-w-full space-y-5 overflow-x-hidden">
+        <PageHero
+          art="/art/events.svg"
+          eyebrow="Events"
+          kana="イベント"
+          title="Meetups, demo days and late-night hackathons."
+          description="Find what's on near you, or host something for founders in your city."
+          loading={loading}
+          stats={[{ label: 'upcoming', value: events.length, icon: Calendar }]}
+          search={{ value: searchQuery, onChange: setSearchQuery, placeholder: 'Search events, cities, topics' }}
+        />
 
         {/* Single Events Container */}
         <div className="space-y-0 w-full max-w-full">
           {/* Events Content */}
-          <div className="bg-sidebar border border-sidebar-border rounded-lg p-6">
+          <div className="panel p-5 sm:p-6">
             <div className="space-y-6">
-              <div className="flex justify-between items-center mb-6">
-                <h2 className="text-2xl font-bold text-white">Events</h2>
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="text-lg">All events</h2>
+                  <p className="text-sm text-muted-foreground" aria-live="polite">
+                    {loading ? 'Loading…' : searchQuery ? `${filteredEvents.length} match "${searchQuery}"` : `${filteredEvents.length} upcoming`}
+                  </p>
+                </div>
                 {isLoggedIn && (
                   <Button onClick={() => setShowCreateDialog(true)}>
                     <Plus className="w-4 h-4 mr-2" />

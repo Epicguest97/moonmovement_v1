@@ -258,7 +258,7 @@ const Community = () => {
       <MainLayout>
         <div className="container mx-auto py-8">
           <div className="text-center">
-            <p className="text-red-400">{error || 'Community not found'}</p>
+            <p className="text-destructive">{error || 'Community not found'}</p>
           </div>
         </div>
       </MainLayout>
@@ -294,9 +294,9 @@ const Community = () => {
 
             <div className="ml-20">
               <h1 className="text-3xl font-bold text-sidebar-foreground mb-2">r/{community.name}</h1>
-              <p className="text-gray-300 mb-4">{community.description}</p>
+              <p className="text-foreground/75 mb-4">{community.description}</p>
               
-              <div className="flex items-center gap-6 text-sm text-gray-400">
+              <div className="flex items-center gap-6 text-sm text-muted-foreground">
                 <div className="flex items-center gap-1">
                   <Users size={16} />
                   <span>{formatMemberCount(community.memberCount)} members</span>
@@ -314,12 +314,12 @@ const Community = () => {
         </Card>
 
         <Tabs defaultValue="posts" className="w-full">
-          <TabsList className="bg-sidebar border border-sidebar-border">
-            <TabsTrigger value="posts" className="data-[state=active]:bg-sidebar-accent text-sidebar-foreground">
+          <TabsList>
+            <TabsTrigger value="posts">
               Posts
             </TabsTrigger>
             {moderationInfo?.isModerator && (
-              <TabsTrigger value="moderation" className="data-[state=active]:bg-sidebar-accent text-sidebar-foreground">
+              <TabsTrigger value="moderation">
                 <Settings size={16} className="mr-2" />
                 Moderation
               </TabsTrigger>
@@ -334,7 +334,7 @@ const Community = () => {
                   onClick={() => handleJoinLeave()}
                   disabled={membershipLoading}
                   className={isMember 
-                    ? "bg-gray-600 hover:bg-gray-700 text-white" 
+                    ? "bg-accent hover:bg-accent text-foreground" 
                     : "bg-sidebar-primary hover:bg-sidebar-primary/90 text-primary-foreground"
                   }
                 >
@@ -368,7 +368,7 @@ const Community = () => {
             {postsLoading ? (
               <Card className="bg-sidebar border-sidebar-border">
                 <CardContent className="text-center py-8">
-                  <p className="text-gray-400">Loading posts...</p>
+                  <p className="text-muted-foreground">Loading posts...</p>
                 </CardContent>
               </Card>
             ) : posts.length > 0 ? (
@@ -388,7 +388,7 @@ const Community = () => {
                   <h2 className="text-xl font-semibold text-sidebar-foreground">Posts</h2>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-center py-8 text-gray-400">
+                  <div className="text-center py-8 text-muted-foreground">
                     <p>No posts yet in this community.</p>
                     <p className="text-sm mt-2">Be the first to create a post!</p>
                   </div>

@@ -39,7 +39,7 @@ const EditCommentDialog = ({ isOpen, onClose, onSave, initialContent }: EditComm
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="bg-sidebar border-sidebar-border">
         <DialogHeader>
-          <DialogTitle className="text-white">Edit Comment</DialogTitle>
+          <DialogTitle className="text-foreground">Edit Comment</DialogTitle>
         </DialogHeader>
         
         <Textarea
@@ -53,7 +53,7 @@ const EditCommentDialog = ({ isOpen, onClose, onSave, initialContent }: EditComm
           <Button
             variant="ghost"
             onClick={onClose}
-            className="text-gray-400 hover:text-white"
+            className="text-muted-foreground hover:text-foreground"
           >
             Cancel
           </Button>

@@ -35,7 +35,7 @@ const CommentBox = ({ onSubmit, placeholder = "Add a comment..." }: CommentBoxPr
       <Avatar className="w-8 h-8">
         <AvatarImage src={`https://api.dicebear.com/7.x/initials/svg?seed=${username}`} />
         <AvatarFallback className="bg-sidebar-accent">
-          <User size={16} className="text-gray-400" />
+          <User size={16} className="text-muted-foreground" />
         </AvatarFallback>
       </Avatar>
       
@@ -44,7 +44,7 @@ const CommentBox = ({ onSubmit, placeholder = "Add a comment..." }: CommentBoxPr
           value={commentText}
           onChange={(e) => setCommentText(e.target.value)}
           placeholder={placeholder}
-          className="min-h-[100px] resize-none border-0 bg-transparent py-3 px-4 focus-visible:ring-0 focus-visible:ring-offset-0 text-sm placeholder:text-gray-500"
+          className="min-h-[100px] resize-none border-0 bg-transparent py-3 px-4 focus-visible:ring-0 focus-visible:ring-offset-0 text-sm placeholder:text-muted-foreground"
         />
         
         <div className="absolute bottom-2 left-2 right-2 flex justify-between items-center">

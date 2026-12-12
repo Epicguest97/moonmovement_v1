@@ -16,15 +16,12 @@ router.get('/users', async (req, res) => {
     
     const users = await prisma.user.findMany({
       where: {
-        OR: [
-          { username: { contains: q, mode: 'insensitive' } },
-          { email: { contains: q, mode: 'insensitive' } }
-        ]
+        // Never match on or return email: this endpoint is public
+        username: { contains: q, mode: 'insensitive' }
       },
       select: {
         id: true,
         username: true,
-        email: true,
         createdAt: true,
         _count: {
           select: {
@@ -58,6 +55,7 @@ router.get('/posts', async (req, res) => {
     
     const posts = await prisma.post.findMany({
       where: {
+        isRemoved: false,
         OR: [
           { title: { contains: q, mode: 'insensitive' } },
           { content: { contains: q, mode: 'insensitive' } },

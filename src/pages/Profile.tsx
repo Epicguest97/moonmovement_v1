@@ -263,15 +263,15 @@ const Profile = () => {
   const getActivityIcon = (activityType: string) => {
     switch (activityType) {
       case 'post_created':
-        return <MessageSquare size={16} className="text-blue-400" />;
+        return <MessageSquare size={16} className="text-primary" />;
       case 'comment_created':
-        return <MessageSquare size={16} className="text-green-400" />;
+        return <MessageSquare size={16} className="text-primary" />;
       case 'vote_cast':
-        return <ThumbsUp size={16} className="text-orange-400" />;
+        return <ThumbsUp size={16} className="text-shu" />;
       case 'community_joined':
-        return <Users size={16} className="text-purple-400" />;
+        return <Users size={16} className="text-muted-foreground" />;
       default:
-        return <TrendingUp size={16} className="text-gray-400" />;
+        return <TrendingUp size={16} className="text-muted-foreground" />;
     }
   };
 
@@ -297,7 +297,7 @@ const Profile = () => {
           <Card className="bg-sidebar border-sidebar-border">
             <CardContent className="p-8 text-center">
               <h2 className="text-2xl font-bold mb-4 text-sidebar-foreground">Please Log In</h2>
-              <p className="text-gray-300 mb-4">You need to be logged in to view your profile.</p>
+              <p className="text-foreground/75 mb-4">You need to be logged in to view your profile.</p>
               <Button 
                 onClick={() => window.location.href = '/auth'}
                 className="bg-sidebar-primary hover:bg-sidebar-primary/90 text-primary-foreground"
@@ -330,7 +330,7 @@ const Profile = () => {
           <Card className="bg-sidebar border-sidebar-border">
             <CardContent className="p-8 text-center">
               <h2 className="text-2xl font-bold mb-4 text-sidebar-foreground">Profile Not Found</h2>
-              <p className="text-gray-300">Unable to load your profile.</p>
+              <p className="text-foreground/75">Unable to load your profile.</p>
             </CardContent>
           </Card>
         </div>
@@ -348,7 +348,7 @@ const Profile = () => {
             <Card className="bg-sidebar border-sidebar-border">
               <CardContent className="p-4 text-center">
                 <div className="text-2xl font-bold text-sidebar-foreground">{userPosts.length}</div>
-                <div className="text-gray-300">Posts</div>
+                <div className="text-foreground/75">Posts</div>
               </CardContent>
             </Card>
             
@@ -357,7 +357,7 @@ const Profile = () => {
                 <div className="text-2xl font-bold text-sidebar-foreground">
                   {activityStats?.totalKarma || calculateKarma(userPosts)}
                 </div>
-                <div className="text-gray-300">Karma</div>
+                <div className="text-foreground/75">Karma</div>
               </CardContent>
             </Card>
             
@@ -366,7 +366,7 @@ const Profile = () => {
                 <div className="text-2xl font-bold text-sidebar-foreground">
                   {activityStats?.comments || 0}
                 </div>
-                <div className="text-gray-300">Comments</div>
+                <div className="text-foreground/75">Comments</div>
               </CardContent>
             </Card>
 
@@ -375,28 +375,28 @@ const Profile = () => {
                 <div className="text-2xl font-bold text-sidebar-foreground">
                   {activityStats?.votes || 0}
                 </div>
-                <div className="text-gray-300">Votes</div>
+                <div className="text-foreground/75">Votes</div>
               </CardContent>
             </Card>
             
             <Card className="bg-sidebar border-sidebar-border">
               <CardContent className="p-4 text-center">
                 <div className="text-2xl font-bold text-sidebar-foreground">{joinedCommunities.length}</div>
-                <div className="text-gray-300">Communities</div>
+                <div className="text-foreground/75">Communities</div>
               </CardContent>
             </Card>
           </div>
 
           {/* Content Tabs */}
           <Tabs defaultValue="posts" className="space-y-4">
-            <TabsList className="bg-sidebar border border-sidebar-border sticky top-0 z-10">
-              <TabsTrigger value="posts" className="data-[state=active]:bg-sidebar-accent text-sidebar-foreground">
+            <TabsList className="sticky top-0 z-10 bg-background">
+              <TabsTrigger value="posts">
                 Posts
               </TabsTrigger>
-              <TabsTrigger value="activities" className="data-[state=active]:bg-sidebar-accent text-sidebar-foreground">
+              <TabsTrigger value="activities">
                 Activity
               </TabsTrigger>
-              <TabsTrigger value="communities" className="data-[state=active]:bg-sidebar-accent text-sidebar-foreground">
+              <TabsTrigger value="communities">
                 Communities
               </TabsTrigger>
             </TabsList>
@@ -415,7 +415,7 @@ const Profile = () => {
                             {/* Post header */}
                             <div className="flex justify-between items-start mb-2">
                               <h3 className="font-semibold text-sidebar-foreground">{post.title}</h3>
-                              <Badge variant="outline" className="border-sidebar-border text-gray-300">
+                              <Badge variant="outline" className="border-sidebar-border text-foreground/75">
                                 r/{post.subreddit}
                               </Badge>
                             </div>
@@ -441,7 +441,7 @@ const Profile = () => {
                             </div>
                             
                             {/* Post metadata */}
-                            <div className="flex items-center gap-4 text-sm text-gray-300 mt-3 pt-3 border-t border-sidebar-border">
+                            <div className="flex items-center gap-4 text-sm text-foreground/75 mt-3 pt-3 border-t border-sidebar-border">
                               <span>{formatDate(post.createdAt)}</span>
                               <span>{post.votes.reduce((sum, vote) => sum + vote.type, 0)} karma</span>
                               <span>{post.comments.length} comments</span>
@@ -459,7 +459,7 @@ const Profile = () => {
                       ))}
                     </div>
                   ) : (
-                    <div className="text-center py-8 text-gray-400">
+                    <div className="text-center py-8 text-muted-foreground">
                       <p>You haven't posted anything yet.</p>
                       <Button 
                         onClick={() => window.location.href = '/submit'}
@@ -490,19 +490,19 @@ const Profile = () => {
                                 {getActivityTypeLabel(activity.activityType)}
                               </span>
                               {activity.points > 0 && (
-                                <Badge variant="outline" className="border-green-500 text-green-400 text-xs">
+                                <Badge variant="outline" className="border-border text-primary text-xs">
                                   +{activity.points} karma
                                 </Badge>
                               )}
                             </div>
-                            <p className="text-gray-300 text-sm">{activity.description}</p>
-                            <span className="text-gray-500 text-xs">{formatDate(activity.createdAt)}</span>
+                            <p className="text-foreground/75 text-sm">{activity.description}</p>
+                            <span className="text-muted-foreground text-xs">{formatDate(activity.createdAt)}</span>
                           </div>
                         </div>
                       ))}
                     </div>
                   ) : (
-                    <div className="text-center py-8 text-gray-400">
+                    <div className="text-center py-8 text-muted-foreground">
                       <p>No activity recorded yet.</p>
                       <p className="text-sm mt-2">Start posting and commenting to see your activity here!</p>
                     </div>
@@ -523,8 +523,8 @@ const Profile = () => {
                         <div key={community.id} className="flex items-center justify-between p-4 border border-sidebar-border rounded-lg">
                           <div>
                             <h3 className="font-semibold text-sidebar-foreground">r/{community.name}</h3>
-                            <p className="text-gray-300 text-sm">{community.description}</p>
-                            <p className="text-gray-400 text-xs">{community.memberCount} members</p>
+                            <p className="text-foreground/75 text-sm">{community.description}</p>
+                            <p className="text-muted-foreground text-xs">{community.memberCount} members</p>
                           </div>
                           <Button
                             variant="outline"
@@ -538,7 +538,7 @@ const Profile = () => {
                       ))}
                     </div>
                   ) : (
-                    <div className="text-center py-8 text-gray-400">
+                    <div className="text-center py-8 text-muted-foreground">
                       <p>You haven't joined any communities yet.</p>
                       <Button 
                         onClick={() => window.location.href = '/communities'}
@@ -574,7 +574,7 @@ const Profile = () => {
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="text-gray-300 hover:text-white"
+                    className="text-foreground/75 hover:text-foreground"
                     onClick={() => setShowBackgroundUploader(!showBackgroundUploader)}
                   >
                     <Camera size={16} className="mr-1" />
@@ -587,7 +587,7 @@ const Profile = () => {
                     {isUploadingBackground ? (
                       <div className="text-center py-2">
                         <div className="inline-block animate-spin rounded-full h-5 w-5 border-b-2 border-primary"></div>
-                        <p className="text-xs text-gray-400 mt-1">Uploading...</p>
+                        <p className="text-xs text-muted-foreground mt-1">Uploading...</p>
                       </div>
                     ) : (
                       <FileUploader 
@@ -610,7 +610,7 @@ const Profile = () => {
                       </AvatarFallback>
                     )}
                     <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
-                      <Camera className="text-white h-8 w-8" />
+                      <Camera className="text-foreground h-8 w-8" />
                     </div>
                   </Avatar>
                 </div>
@@ -620,7 +620,7 @@ const Profile = () => {
                     {isUploadingProfile ? (
                       <div className="text-center py-2">
                         <div className="inline-block animate-spin rounded-full h-5 w-5 border-b-2 border-primary"></div>
-                        <p className="text-xs text-gray-400 mt-1">Uploading...</p>
+                        <p className="text-xs text-muted-foreground mt-1">Uploading...</p>
                       </div>
                     ) : (
                       <FileUploader 
@@ -635,7 +635,7 @@ const Profile = () => {
                 <h1 className="text-2xl font-bold text-sidebar-foreground mb-2">{profile.username}</h1>
                 
                 <div className="w-full text-center">
-                  <div className="flex flex-col items-center gap-2 text-gray-300 mb-4">
+                  <div className="flex flex-col items-center gap-2 text-foreground/75 mb-4">
                     <div className="flex items-center gap-1">
                       <Mail size={16} />
                       <span>{profile.email}</span>
@@ -675,7 +675,7 @@ const Profile = () => {
                     </div>
                   ) : (
                     <div className="bg-sidebar-accent/20 p-3 rounded-md">
-                      <p className="text-gray-300">{profile.bio || "No bio yet. Click 'Edit Bio' to add one."}</p>
+                      <p className="text-foreground/75">{profile.bio || "No bio yet. Click 'Edit Bio' to add one."}</p>
                     </div>
                   )}
                 </div>
@@ -693,8 +693,8 @@ const Profile = () => {
                 {profile.avatar ? (
                   <img src={profile.avatar} alt="Profile Avatar" className="w-full h-full object-cover" />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-gray-800">
-                    <span className="text-gray-500">No image uploaded</span>
+                  <div className="w-full h-full flex items-center justify-center bg-secondary">
+                    <span className="text-muted-foreground">No image uploaded</span>
                   </div>
                 )}
                 
@@ -729,8 +729,8 @@ const Profile = () => {
                 {profile.backgroundImage ? (
                   <img src={profile.backgroundImage} alt="Background Image" className="w-full h-full object-cover" />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-gray-800">
-                    <span className="text-gray-500">No image uploaded</span>
+                  <div className="w-full h-full flex items-center justify-center bg-secondary">
+                    <span className="text-muted-foreground">No image uploaded</span>
                   </div>
                 )}
                 

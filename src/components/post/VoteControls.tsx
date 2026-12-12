@@ -58,7 +58,7 @@ const VoteControls = ({
       <button 
         className={cn(
           "vote-button flex items-center justify-center w-6 h-6 rounded-sm",
-          voteStatus === 'up' ? "text-sidebar-primary" : "text-gray-400 hover:text-gray-200"
+          voteStatus === 'up' ? "text-sidebar-primary" : "text-muted-foreground hover:text-foreground/90"
         )}
         onClick={() => handleVote('up')}
         aria-label="Upvote"
@@ -69,7 +69,7 @@ const VoteControls = ({
       <span className={cn(
         "font-medium text-xs py-1",
         voteStatus === 'up' ? "text-sidebar-primary" : 
-        voteStatus === 'down' ? "text-blue-600" : "text-gray-200"
+        voteStatus === 'down' ? "text-primary" : "text-foreground/90"
       )}>
         {formatScore(score)}
       </span>
@@ -77,7 +77,7 @@ const VoteControls = ({
       <button 
         className={cn(
           "vote-button flex items-center justify-center w-6 h-6 rounded-sm",
-          voteStatus === 'down' ? "text-blue-600" : "text-gray-400 hover:text-gray-200"
+          voteStatus === 'down' ? "text-primary" : "text-muted-foreground hover:text-foreground/90"
         )}
         onClick={() => handleVote('down')}
         aria-label="Downvote"

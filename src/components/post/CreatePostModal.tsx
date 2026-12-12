@@ -394,7 +394,7 @@ const CreatePostModal = ({ isOpen, onClose, onPostCreated = () => {} }: CreatePo
                   {isUploading && (
                     <div className="text-center py-4">
                       <div className="inline-block animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
-                      <p className="text-sm text-gray-400 mt-2">Processing image...</p>
+                      <p className="text-sm text-muted-foreground mt-2">Processing image...</p>
                     </div>
                   )}
                   
@@ -422,11 +422,11 @@ const CreatePostModal = ({ isOpen, onClose, onPostCreated = () => {} }: CreatePo
                             setUploadedFiles([]);
                           }}
                         >
-                          <X className="h-4 w-4 text-white" />
+                          <X className="h-4 w-4 text-foreground" />
                         </button>
                       </div>
                       {uploadedFiles.length > 0 && (
-                        <p className="text-xs text-gray-500 mt-1">
+                        <p className="text-xs text-muted-foreground mt-1">
                           Size: {(uploadedFiles[0].size / 1024 / 1024).toFixed(2)} MB
                         </p>
                       )}
@@ -445,7 +445,7 @@ const CreatePostModal = ({ isOpen, onClose, onPostCreated = () => {} }: CreatePo
                   {isUploading && (
                     <div className="text-center py-4">
                       <div className="inline-block animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
-                      <p className="text-sm text-gray-400 mt-2">Processing video...</p>
+                      <p className="text-sm text-muted-foreground mt-2">Processing video...</p>
                     </div>
                   )}
                   
@@ -474,11 +474,11 @@ const CreatePostModal = ({ isOpen, onClose, onPostCreated = () => {} }: CreatePo
                             setVideoFile(null);
                           }}
                         >
-                          <X className="h-4 w-4 text-white" />
+                          <X className="h-4 w-4 text-foreground" />
                         </button>
                       </div>
                       {videoFile && (
-                        <p className="text-xs text-gray-500 mt-1">
+                        <p className="text-xs text-muted-foreground mt-1">
                           Size: {(videoFile.size / 1024 / 1024).toFixed(2)} MB
                         </p>
                       )}
@@ -491,9 +491,9 @@ const CreatePostModal = ({ isOpen, onClose, onPostCreated = () => {} }: CreatePo
               {activeMediaType === 'poll' && (
                 <div className="mt-4">
                   <div className="flex items-center gap-2 mb-4">
-                    <List size={16} className="text-gray-400" />
-                    <label className="text-sm text-gray-400">Create Poll Options</label>
-                    <span className="text-xs text-gray-500">(expires in 1 day)</span>
+                    <List size={16} className="text-muted-foreground" />
+                    <label className="text-sm text-muted-foreground">Create Poll Options</label>
+                    <span className="text-xs text-muted-foreground">(expires in 1 day)</span>
                   </div>
                   
                   <div className="space-y-3">
@@ -506,12 +506,12 @@ const CreatePostModal = ({ isOpen, onClose, onPostCreated = () => {} }: CreatePo
                             placeholder={`Option ${index + 1}`}
                             value={option.text}
                             onChange={(e) => updatePollOption(option.id, e.target.value)}
-                            className="flex-1 p-3 rounded-md bg-sidebar-accent border border-sidebar-border text-sidebar-foreground placeholder:text-gray-400 focus:border-primary focus:outline-none"
+                            className="flex-1 p-3 rounded-md bg-sidebar-accent border border-sidebar-border text-sidebar-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
                           />
                           {pollOptions.length > 2 && (
                             <button
                               onClick={() => removePollOption(option.id)}
-                              className="p-2 text-gray-400 hover:text-gray-200 hover:bg-sidebar-accent rounded-md"
+                              className="p-2 text-muted-foreground hover:text-foreground/90 hover:bg-sidebar-accent rounded-md"
                             >
                               <X size={16} />
                             </button>
@@ -544,19 +544,19 @@ const CreatePostModal = ({ isOpen, onClose, onPostCreated = () => {} }: CreatePo
               <div className="flex items-center gap-4">
                 <button 
                   onClick={() => toggleMediaType('image')} 
-                  className={`text-gray-400 hover:text-gray-200 transition-colors ${activeMediaType === 'image' ? 'text-primary' : ''}`}
+                  className={`text-muted-foreground hover:text-foreground/90 transition-colors ${activeMediaType === 'image' ? 'text-primary' : ''}`}
                 >
                   <Image className="h-5 w-5" />
                 </button>
                 <button 
                   onClick={() => toggleMediaType('video')} 
-                  className={`text-gray-400 hover:text-gray-200 transition-colors ${activeMediaType === 'video' ? 'text-primary' : ''}`}
+                  className={`text-muted-foreground hover:text-foreground/90 transition-colors ${activeMediaType === 'video' ? 'text-primary' : ''}`}
                 >
                   <Video className="h-5 w-5" />
                 </button>
                 <button 
                   onClick={() => toggleMediaType('poll')} 
-                  className={`text-gray-400 hover:text-gray-200 transition-colors ${activeMediaType === 'poll' ? 'text-primary' : ''}`}
+                  className={`text-muted-foreground hover:text-foreground/90 transition-colors ${activeMediaType === 'poll' ? 'text-primary' : ''}`}
                 >
                   <List className="h-5 w-5" />
                 </button>
@@ -565,7 +565,7 @@ const CreatePostModal = ({ isOpen, onClose, onPostCreated = () => {} }: CreatePo
               <Button
                 onClick={() => title.trim() ? setStep(2) : null}
                 className={`px-6 py-2 rounded-full transition-all duration-200 ${
-                  title.trim() ? 'bg-primary hover:bg-primary/90' : 'bg-gray-700 text-gray-400 cursor-not-allowed'
+                  title.trim() ? 'bg-primary hover:bg-primary/90' : 'bg-accent text-muted-foreground cursor-not-allowed'
                 }`}
                 disabled={!title.trim()}
               >
@@ -576,7 +576,7 @@ const CreatePostModal = ({ isOpen, onClose, onPostCreated = () => {} }: CreatePo
         ) : (
           /* Community selection UI */
           <div className="p-6 space-y-4">
-            <div className="mb-2 text-sm text-gray-400">
+            <div className="mb-2 text-sm text-muted-foreground">
               Choose a community for your post
             </div>
             
@@ -593,11 +593,11 @@ const CreatePostModal = ({ isOpen, onClose, onPostCreated = () => {} }: CreatePo
                 >
                   <div className="flex items-center">
                     <div className="w-10 h-10 rounded-full bg-sidebar-primary flex items-center justify-center mr-3">
-                      <span className="text-white font-bold">r/</span>
+                      <span className="text-foreground font-bold">r/</span>
                     </div>
                     <div>
                       <div className="font-medium">r/{community.name}</div>
-                      <div className="text-xs text-gray-400">{community.memberCount} members</div>
+                      <div className="text-xs text-muted-foreground">{community.memberCount} members</div>
                     </div>
                   </div>
                   
@@ -612,7 +612,7 @@ const CreatePostModal = ({ isOpen, onClose, onPostCreated = () => {} }: CreatePo
               ))}
               
               {communities.length === 0 && (
-                <div className="text-center py-8 text-gray-400">
+                <div className="text-center py-8 text-muted-foreground">
                   Loading communities...
                 </div>
               )}
@@ -631,7 +631,7 @@ const CreatePostModal = ({ isOpen, onClose, onPostCreated = () => {} }: CreatePo
               >
                 {isSubmitting ? (
                   <div className="flex items-center">
-                    <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-foreground" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                       <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                     </svg>

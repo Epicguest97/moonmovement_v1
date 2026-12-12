@@ -74,7 +74,7 @@ const StartChatDialog = ({ open, onClose, onStartChat }: StartChatDialogProps) =
         
         <div className="space-y-4">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={16} />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground" size={16} />
             <Input
               placeholder="Search users by username..."
               value={searchQuery}
@@ -85,11 +85,11 @@ const StartChatDialog = ({ open, onClose, onStartChat }: StartChatDialogProps) =
 
           <div className="max-h-60 overflow-y-auto">
             {loading && (
-              <div className="text-center py-4 text-gray-400">Searching...</div>
+              <div className="text-center py-4 text-muted-foreground">Searching...</div>
             )}
             
             {!loading && searchQuery.length >= 2 && searchResults.length === 0 && (
-              <div className="text-center py-4 text-gray-400">No users found</div>
+              <div className="text-center py-4 text-muted-foreground">No users found</div>
             )}
             
             {searchResults.map((user) => (
@@ -109,7 +109,7 @@ const StartChatDialog = ({ open, onClose, onStartChat }: StartChatDialogProps) =
                   </div>
                   <div>
                     <p className="font-medium text-sidebar-foreground">u/{user.username}</p>
-                    <p className="text-sm text-gray-400">
+                    <p className="text-sm text-muted-foreground">
                       {user.isOnline ? 'Online' : 'Offline'}
                     </p>
                   </div>
@@ -123,7 +123,7 @@ const StartChatDialog = ({ open, onClose, onStartChat }: StartChatDialogProps) =
           </div>
           
           {searchQuery.length < 2 && (
-            <div className="text-center py-8 text-gray-400">
+            <div className="text-center py-8 text-muted-foreground">
               <Search size={48} className="mx-auto mb-4 opacity-50" />
               <p>Enter at least 2 characters to search for users</p>
             </div>

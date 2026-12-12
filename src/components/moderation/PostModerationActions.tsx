@@ -108,9 +108,9 @@ const PostModerationActions = ({ postId, subreddit, canManagePosts, onPostRemove
   };
 
   return (
-    <div className="flex items-center gap-2 p-2 bg-red-900/20 border border-red-700 rounded">
-      <AlertTriangle size={16} className="text-red-400" />
-      <span className="text-red-400 text-sm font-medium">Moderation Actions</span>
+    <div className="flex items-center gap-2 p-2 bg-destructive/10 border border-destructive/50 rounded">
+      <AlertTriangle size={16} className="text-destructive" />
+      <span className="text-destructive text-sm font-medium">Moderation Actions</span>
       
       <Button
         variant="destructive"
@@ -132,7 +132,7 @@ const PostModerationActions = ({ postId, subreddit, canManagePosts, onPostRemove
         <DialogContent className="bg-sidebar border-sidebar-border">
           <DialogHeader>
             <DialogTitle className="text-sidebar-foreground">Remove Post</DialogTitle>
-            <DialogDescription className="text-gray-400">
+            <DialogDescription className="text-muted-foreground">
               This will remove the post from the subreddit. Please provide a reason.
             </DialogDescription>
           </DialogHeader>

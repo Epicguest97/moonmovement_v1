@@ -2,11 +2,12 @@ import { API_BASE_URL } from '@/config';
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import MainLayout from '@/components/layout/MainLayout';
-import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import PageHero from '@/components/layout/PageHero';
+import { cn } from '@/lib/utils';
+import CompanyMark from '@/components/startup/CompanyMark';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Building2, Calendar, TrendingUp, MapPin, Search, Trophy, Crown } from 'lucide-react';
+import { Building2, MapPin, Crown } from 'lucide-react';
 
 interface UnicornCompany {
   id: number;
@@ -87,326 +88,209 @@ const UnicornsIndia = () => {
       }
     });
 
-  const sectors = Array.from(new Set(startups.map(s => s.sector)));
-  const cities = Array.from(new Set(startups.map(s => s.city)));
-  const yearRanges = ['2020', '2015', '2010', '2005', '2000'];
+  const sectors = Array.from(new Set(startups.map((s) => s.sector))).sort();
+  const cities = Array.from(new Set(startups.map((s) => s.city)));
 
-  if (loading) {
-    return (
-      <MainLayout>
-        <div className="space-y-6 w-full max-w-full overflow-x-hidden">
-          {/* Hero Section Skeleton */}
-          <div className="relative rounded-lg overflow-hidden h-[350px]">
-            <div 
-              className="absolute inset-0 bg-cover bg-center"
-              style={{
-                backgroundImage: 'url(/unicorns.jpeg)',
-                backgroundPosition: 'center 30%'
-              }}
-            >
-              <div className="absolute inset-0 bg-black/60"></div>
-            </div>
-            <div className="relative z-10 p-8 text-white h-full flex flex-col justify-between">
-              <div className="flex justify-between items-start">
-                <div className="animate-pulse">
-                  <div className="h-4 bg-white/20 rounded w-24 mb-2"></div>
-                  <div className="h-12 bg-white/20 rounded w-64 mb-4"></div>
-                </div>
-                <div className="flex gap-6 animate-pulse">
-                  <div className="text-center">
-                    <div className="h-8 bg-white/20 rounded w-16 mb-1"></div>
-                    <div className="h-4 bg-white/20 rounded w-20"></div>
-                  </div>
-                  <div className="text-center">
-                    <div className="h-8 bg-white/20 rounded w-16 mb-1"></div>
-                    <div className="h-4 bg-white/20 rounded w-20"></div>
-                  </div>
-                  <div className="text-center">
-                    <div className="h-8 bg-white/20 rounded w-16 mb-1"></div>
-                    <div className="h-4 bg-white/20 rounded w-20"></div>
-                  </div>
-                </div>
-              </div>
-              
-              <div className="w-full">
-                <div className="h-10 bg-white/20 rounded-full animate-pulse"></div>
-              </div>
-            </div>
-          </div>
-          
-          <div className="text-center">
-            <p className="text-gray-300">Loading India's most valuable companies...</p>
-          </div>
-        </div>
-      </MainLayout>
-    );
-  }
+  // Rank is always by valuation across the whole list, whatever the current sort/filter
+  const rankById = new Map(
+    [...startups].sort((a, b) => b.valuationNumber - a.valuationNumber).map((c, i) => [c.id, i + 1]),
+  );
 
-  if (error) {
-    return (
-      <MainLayout>
-        <div className="space-y-6 w-full max-w-full overflow-x-hidden">
-          <div className="text-center py-16">
-            <p className="text-red-400 text-lg mb-4">Error: {error}</p>
-            <Button onClick={() => window.location.reload()} className="bg-sidebar-primary hover:bg-sidebar-primary/90">
-              Retry
-            </Button>
-          </div>
-        </div>
-      </MainLayout>
-    );
-  }
+  const resetFilters = () => {
+    setFilterType('all');
+    setSectorFilter('all');
+    setCityFilter('all');
+    setYearFilter('all');
+    setSearchQuery('');
+  };
+
+  const filtersActive =
+    filterType !== 'all' || sectorFilter !== 'all' || cityFilter !== 'all' || searchQuery.trim() !== '';
+
+  const segments = [
+    { key: 'all' as const, label: 'All' },
+    { key: 'unicorns' as const, label: 'Unicorns' },
+    { key: 'sunicorns' as const, label: 'Soonicorns' },
+  ];
+
+  const selectClass = 'h-8 w-auto min-w-[7.5rem] gap-2 rounded-full border-sidebar-border bg-background/60 px-3 text-xs';
 
   return (
     <MainLayout>
-      <div className="space-y-6 w-full max-w-full overflow-x-hidden">
-        {/* Enhanced Hero Section with Glassy Effects */}
-        <div className="relative rounded-lg overflow-hidden h-[350px]">
-          <div 
-            className="absolute inset-0 bg-cover bg-center"
-            style={{
-              backgroundImage: 'url(/unicorns.jpeg)',
-              backgroundPosition: 'center 30%'
-            }}
-          >
-            {/* Remove this line completely for full opacity */}
-            {/* Or change to a lower opacity like bg-black/20 for slight dimming */}
-          </div>
-          <div className="relative z-10 p-6 pb-5 text-white flex flex-col justify-end h-full">
-            {/* Header with Glassy Stats moved to top */}
-            <div className="absolute top-6 right-6 flex gap-4">
-              <div className="text-center bg-sidebar/60 hover:bg-sidebar/80 backdrop-blur-sm border border-sidebar-border/50 rounded-lg px-3 py-2 transition-all duration-300">
-                <div className="text-lg font-bold text-yellow-400">{startups.length}</div>
-                <div className="text-xs text-gray-200 flex items-center gap-1">
-                  <Building2 className="w-3 h-3" />
-                  Companies
-                </div>
-              </div>
-              <div className="text-center bg-sidebar/60 hover:bg-sidebar/80 backdrop-blur-sm border border-sidebar-border/50 rounded-lg px-3 py-2 transition-all duration-300">
-                <div className="text-lg font-bold text-green-400">{startups.filter(s => s.isUnicorn).length}</div>
-                <div className="text-xs text-gray-200 flex items-center gap-1">
-                  <TrendingUp className="w-3 h-3" />
-                  Unicorns
-                </div>
-              </div>
-              <div className="text-center bg-sidebar/60 hover:bg-sidebar/80 backdrop-blur-sm border border-sidebar-border/50 rounded-lg px-3 py-2 transition-all duration-300">
-                <div className="text-lg font-bold text-blue-400">{cities.length}</div>
-                <div className="text-xs text-gray-200 flex items-center gap-1">
-                  <MapPin className="w-3 h-3" />
-                  Cities
-                </div>
-              </div>
-            </div>
+      <div className="w-full max-w-full space-y-5 overflow-x-hidden">
+        <PageHero
+          art="/art/hall-of-fame.svg"
+          eyebrow="Hall of Fame"
+          kana="殿堂"
+          title="India's most valuable startups."
+          description="Ranked by last reported valuation. Valuations are approximate and move with every round."
+          loading={loading}
+          stats={[
+            { label: 'companies', value: startups.length, icon: Building2 },
+            { label: 'unicorns', value: startups.filter((s) => s.isUnicorn).length, icon: Crown },
+            { label: 'cities', value: cities.length, icon: MapPin },
+          ]}
+          search={{ value: searchQuery, onChange: setSearchQuery, placeholder: 'Search companies, sectors, cities' }}
+        />
 
-            {/* Full Width Glassy Search bar - exactly like main page */}
-            <div className="w-full">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-300 w-4 h-4" />
-                <Input 
-                  placeholder="Search companies..." 
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="bg-sidebar/60 hover:bg-sidebar/80 border-sidebar-border/50 cursor-pointer text-white placeholder:text-gray-300 rounded-full px-4 py-2 text-sm backdrop-blur-sm w-full pl-10"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Main Content with Integrated Filters */}
-        {filteredCompanies.length > 0 ? (
-          <div className="bg-sidebar border border-sidebar-border rounded-lg overflow-hidden">
-            {/* Integrated Filter Bar */}
-            <div className="p-4 border-b border-sidebar-border bg-sidebar-accent/50">
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="flex gap-2">
-                  <Button 
-                    variant={filterType === 'all' ? 'default' : 'outline'} 
-                    size="sm"
-                    onClick={() => setFilterType('all')}
-                    className="rounded-full text-xs"
-                  >
-                    All
-                  </Button>
-                  <Button 
-                    variant={filterType === 'unicorns' ? 'default' : 'outline'} 
-                    size="sm"
-                    onClick={() => setFilterType('unicorns')}
-                    className="rounded-full text-xs"
-                  >
-                    🦄 Unicorns
-                  </Button>
-                  <Button 
-                    variant={filterType === 'sunicorns' ? 'default' : 'outline'} 
-                    size="sm"
-                    onClick={() => setFilterType('sunicorns')}
-                    className="rounded-full text-xs"
-                  >
-                    🌟 Soonicorns
-                  </Button>
-                </div>
-                
-                <div className="flex gap-2">
-                  <Select value={sectorFilter} onValueChange={setSectorFilter}>
-                    <SelectTrigger className="w-32 h-8 text-xs bg-sidebar-accent border-sidebar-border">
-                      <SelectValue placeholder="Sector" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">All Sectors</SelectItem>
-                      {sectors.map(sector => (
-                        <SelectItem key={sector} value={sector}>{sector}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-
-                  <Select value={cityFilter} onValueChange={setCityFilter}>
-                    <SelectTrigger className="w-28 h-8 text-xs bg-sidebar-accent border-sidebar-border">
-                      <SelectValue placeholder="City" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">All Cities</SelectItem>
-                      {cities.map(city => (
-                        <SelectItem key={city} value={city}>{city}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-
-                  <Select value={sortBy} onValueChange={(value: any) => setSortBy(value)}>
-                    <SelectTrigger className="w-28 h-8 text-xs bg-sidebar-accent border-sidebar-border">
-                      <SelectValue placeholder="Sort" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="valuation">Valuation</SelectItem>
-                      <SelectItem value="founded">Founded</SelectItem>
-                      <SelectItem value="name">Name</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-              </div>
-              
-              <div className="text-xs text-gray-400 mt-2">
-                Showing {filteredCompanies.length} companies
-              </div>
-            </div>
-            
-            {/* Companies Grid */}
-            <div className="p-4 space-y-4">
-              {Array.from({ length: Math.ceil(filteredCompanies.length / 3) }, (_, rowIndex) => (
-                <div key={rowIndex} className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  {filteredCompanies.slice(rowIndex * 3, (rowIndex + 1) * 3).map((company, index) => {
-                    const globalIndex = rowIndex * 3 + index;
-                    return (
-                      <Card key={company.id} className="group bg-sidebar-accent border-sidebar-border hover:border-sidebar-primary transition-all duration-300">
-                        <CardContent className="p-4">
-                          <div className="relative">
-                            {/* Rank Badge */}
-                            <div className="absolute top-0 left-0 z-10">
-                              <div className={`px-2 py-1 rounded-full text-xs font-bold ${
-                                globalIndex === 0 ? 'bg-yellow-500 text-black' :
-                                globalIndex === 1 ? 'bg-gray-300 text-black' :
-                                globalIndex === 2 ? 'bg-amber-600 text-white' :
-                                'bg-sidebar-primary text-primary-foreground'
-                              }`}>
-                                #{globalIndex + 1}
-                              </div>
-                            </div>
-
-                            {/* Status Badge */}
-                            <div className="absolute top-0 right-0 z-10">
-                              {company.isUnicorn ? (
-                                <div className="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-2 py-1 rounded-full text-xs font-bold">
-                                  🦄
-                                </div>
-                              ) : (
-                                <div className="bg-gradient-to-r from-yellow-500 to-orange-500 text-white px-2 py-1 rounded-full text-xs font-bold">
-                                  🌟
-                                </div>
-                              )}
-                            </div>
-
-                            {/* Company Logo */}
-                            <div className="flex justify-center mb-4 pt-8">
-                              {company.logoUrl ? (
-                                <img 
-                                  src={company.logoUrl} 
-                                  alt={`${company.name} logo`} 
-                                  className="w-12 h-12 object-contain rounded-full bg-white p-1"
-                                />
-                              ) : (
-                                <div className="w-12 h-12 bg-sidebar-primary rounded-full flex items-center justify-center">
-                                  <Building2 className="w-6 h-6 text-white" />
-                                </div>
-                              )}
-                            </div>
-
-                            {/* Company Info */}
-                            <div className="space-y-3 text-center">
-                              <div>
-                                <Link to={`/startup/${company.id}`}>
-                                  <h3 className="font-bold text-white hover:text-sidebar-primary transition-colors cursor-pointer">
-                                    {company.name}
-                                  </h3>
-                                </Link>
-                                <p className="text-gray-400 text-sm line-clamp-2 mt-1">{company.description}</p>
-                              </div>
-
-                              <div className="space-y-2 text-xs">
-                                <div className="flex justify-between">
-                                  <span className="text-gray-400">Valuation</span>
-                                  <span className="font-bold text-green-400">{company.valuation}</span>
-                                </div>
-                                
-                                <div className="flex justify-between">
-                                  <span className="text-gray-400">Sector</span>
-                                  <span className="text-gray-300">{company.sector}</span>
-                                </div>
-                                
-                                <div className="flex justify-between">
-                                  <span className="text-gray-400">Location</span>
-                                  <span className="text-gray-300">{company.city}</span>
-                                </div>
-                                
-                                <div className="flex justify-between">
-                                  <span className="text-gray-400">Founded</span>
-                                  <span className="text-gray-300">{company.foundedYear}</span>
-                                </div>
-                              </div>
-
-                              <Link to={`/startup/${company.id}`}>
-                                <Button size="sm" className="w-full bg-sidebar-primary hover:bg-sidebar-primary/90 mt-3">
-                                  View Details
-                                </Button>
-                              </Link>
-                            </div>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    );
-                  })}
-                </div>
+        <section className="panel overflow-hidden" aria-label="Leaderboard">
+          <div className="flex flex-wrap items-center gap-3 border-b border-sidebar-border p-3 sm:px-4">
+            <div className="flex rounded-full border border-sidebar-border bg-background/60 p-0.5" role="radiogroup" aria-label="Company type">
+              {segments.map(({ key, label }) => (
+                <button
+                  key={key}
+                  role="radio"
+                  aria-checked={filterType === key}
+                  onClick={() => setFilterType(key)}
+                  className={cn(
+                    'rounded-full px-3 py-1 text-xs transition-colors',
+                    filterType === key ? 'bg-primary font-bold text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
+                  )}
+                >
+                  {label}
+                </button>
               ))}
             </div>
+
+            <div className="flex flex-wrap gap-2 sm:ml-auto">
+              <Select value={sectorFilter} onValueChange={setSectorFilter}>
+                <SelectTrigger className={selectClass} aria-label="Sector">
+                  <SelectValue placeholder="Sector" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All sectors</SelectItem>
+                  {sectors.map((sector) => (
+                    <SelectItem key={sector} value={sector}>{sector}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <Select value={cityFilter} onValueChange={setCityFilter}>
+                <SelectTrigger className={selectClass} aria-label="City">
+                  <SelectValue placeholder="City" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All cities</SelectItem>
+                  {cities.map((city) => (
+                    <SelectItem key={city} value={city}>{city}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <Select value={sortBy} onValueChange={(v) => setSortBy(v as typeof sortBy)}>
+                <SelectTrigger className={selectClass} aria-label="Sort by">
+                  <SelectValue placeholder="Sort" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="valuation">By valuation</SelectItem>
+                  <SelectItem value="founded">Newest first</SelectItem>
+                  <SelectItem value="name">A to Z</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
           </div>
-        ) : (
-          <div className="bg-sidebar border border-sidebar-border rounded-lg p-8 text-center">
-            <Building2 className="w-16 h-16 text-gray-600 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-gray-400 mb-2">No companies found</h3>
-            <p className="text-gray-500 mb-4">Try adjusting your search or filters.</p>
-            <Button 
-              variant="outline" 
-              onClick={() => {
-                setFilterType('all');
-                setSectorFilter('all');
-                setCityFilter('all');
-                setYearFilter('all');
-                setSearchQuery('');
-              }}
-              className="border-sidebar-border text-sidebar-foreground hover:bg-sidebar-accent"
-            >
-              Clear All
-            </Button>
-          </div>
-        )}
+
+          {loading ? (
+            <ul aria-busy="true">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <li key={i} className="flex items-center gap-4 border-b border-sidebar-border px-4 py-4 last:border-0">
+                  <div className="h-5 w-6 animate-pulse rounded bg-foreground/10" />
+                  <div className="h-11 w-11 animate-pulse rounded-lg bg-foreground/10" />
+                  <div className="flex-1 space-y-2">
+                    <div className="h-4 w-1/4 animate-pulse rounded bg-foreground/10" />
+                    <div className="h-3 w-1/2 animate-pulse rounded bg-foreground/10" />
+                  </div>
+                  <div className="h-5 w-14 animate-pulse rounded bg-foreground/10" />
+                </li>
+              ))}
+            </ul>
+          ) : error ? (
+            <div className="screentone px-6 py-14 text-center">
+              <h3 className="mb-1 text-lg">The leaderboard didn't load</h3>
+              <p className="mb-5 text-sm text-muted-foreground">The server didn't respond. Check your connection, then try again.</p>
+              <Button onClick={() => window.location.reload()}>Try again</Button>
+            </div>
+          ) : filteredCompanies.length === 0 ? (
+            <div className="screentone px-6 py-14 text-center">
+              <Building2 className="mx-auto mb-3 h-10 w-10 text-muted-foreground" />
+              <h3 className="mb-1 text-lg">No companies match</h3>
+              <p className="mb-5 text-sm text-muted-foreground">Try a different sector or city.</p>
+              <Button variant="outline" onClick={resetFilters}>Clear filters</Button>
+            </div>
+          ) : (
+            <>
+              <div className="hidden grid-cols-[2.5rem_1fr_9rem_6rem] gap-4 border-b border-sidebar-border px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground md:grid">
+                <span>Rank</span>
+                <span>Company</span>
+                <span>Sector · City</span>
+                <span className="text-right">Valuation</span>
+              </div>
+              <ol>
+                {filteredCompanies.map((company) => {
+                  const rank = rankById.get(company.id) ?? 0;
+                  const podium = rank <= 3;
+                  return (
+                    <li
+                      key={company.id}
+                      className="group relative grid grid-cols-[2rem_1fr_auto] items-center gap-3 border-b border-sidebar-border px-4 py-3.5 transition-colors last:border-0 hover:bg-foreground/[0.03] md:grid-cols-[2.5rem_1fr_9rem_6rem] md:gap-4"
+                    >
+                      <span
+                        className={cn(
+                          'tabular font-display text-lg leading-none',
+                          podium ? 'text-primary' : 'text-muted-foreground/70',
+                        )}
+                        aria-label={`Rank ${rank}`}
+                      >
+                        {rank}
+                      </span>
+
+                      <div className="flex min-w-0 items-center gap-3">
+                        <CompanyMark name={company.name} sector={company.sector} logoUrl={company.logoUrl} podium={podium} />
+                        <div className="min-w-0">
+                          <h3 className="flex items-center gap-2 text-[0.95rem] font-bold leading-tight">
+                            <Link
+                              to={`/startup/${company.id}`}
+                              className="truncate text-foreground no-underline after:absolute after:inset-0 group-hover:text-primary"
+                            >
+                              {company.name}
+                            </Link>
+                            {!company.isUnicorn && (
+                              <span className="shrink-0 rounded-full border border-sidebar-border px-1.5 py-px text-[10px] font-normal text-muted-foreground">
+                                soonicorn
+                              </span>
+                            )}
+                          </h3>
+                          <p className="mt-0.5 truncate text-[13px] text-muted-foreground">
+                            <span className="md:hidden">{company.sector} · {company.city} · </span>
+                            {company.description}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="hidden min-w-0 text-[13px] md:block">
+                        <p className="truncate text-foreground/85">{company.sector}</p>
+                        <p className="truncate text-muted-foreground">
+                          {company.city} · {company.foundedYear}
+                        </p>
+                      </div>
+
+                      <span className="tabular text-right font-display text-base text-foreground">{company.valuation}</span>
+                    </li>
+                  );
+                })}
+              </ol>
+              <p className="border-t border-sidebar-border px-4 py-3 text-xs text-muted-foreground">
+                {filteredCompanies.length} of {startups.length} companies
+                {filtersActive && (
+                  <>
+                    {' · '}
+                    <button onClick={resetFilters} className="font-bold text-primary hover:underline">
+                      Clear filters
+                    </button>
+                  </>
+                )}
+              </p>
+            </>
+          )}
+        </section>
       </div>
     </MainLayout>
   );

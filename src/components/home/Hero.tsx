@@ -39,7 +39,7 @@ const HeroMoon = () => {
           <circle cx="3" cy="3" r="1.1" fill="#E0A800" opacity="0.55" />
         </pattern>
         <pattern id="tone-dark" width="5" height="5" patternUnits="userSpaceOnUse">
-          <circle cx="2.5" cy="2.5" r="0.9" fill="#9C97C4" opacity="0.35" />
+          <circle cx="2.5" cy="2.5" r="0.9" fill="#A39E94" opacity="0.3" />
         </pattern>
         <radialGradient id="tone-fade" cx="0.75" cy="0.3" r="0.9">
           <stop offset="0.35" stopColor="#fff" stopOpacity="0" />
@@ -53,7 +53,7 @@ const HeroMoon = () => {
         </clipPath>
       </defs>
 
-      <g stroke="#ECE8FA" opacity="0.07">
+      <g stroke="#F0EBE1" opacity="0.07">
         {lines.map((l, i) => (
           <line key={i} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} strokeWidth={l.w} />
         ))}
@@ -66,11 +66,11 @@ const HeroMoon = () => {
         <rect x="510" y="30" width="180" height="180" fill="url(#tone-lit)" mask="url(#tone-mask)" />
         {/* The shadow of the moon: slides left on load to reveal a waxing crescent */}
         <g className="moon-wax" style={{ ['--wax-to' as string]: '-54px' }}>
-          <circle cx="590" cy="120" r="86" fill="#2A2650" />
+          <circle cx="590" cy="120" r="86" fill="#252421" />
           <circle cx="590" cy="120" r="86" fill="url(#tone-dark)" />
         </g>
       </g>
-      <circle cx="600" cy="120" r="82" fill="none" stroke="#0B0A1A" strokeWidth="2.5" />
+      <circle cx="600" cy="120" r="82" fill="none" stroke="#0A0908" strokeWidth="2.5" />
     </svg>
   );
 };

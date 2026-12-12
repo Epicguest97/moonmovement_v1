@@ -97,7 +97,7 @@ const EventCard = ({
           )}
           
           <CardContent className={`flex-1 p-3 sm:p-4 ${event.imageUrl ? 'md:w-3/4' : 'w-full'}`}>
-            <div className="flex flex-wrap items-center gap-2 text-xs text-gray-400 mb-2">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground mb-2">
               <Badge variant="secondary" className="text-xs">
                 {event.category}
               </Badge>
@@ -109,18 +109,18 @@ const EventCard = ({
                 <Clock size={12} />
                 {event.eventTime}
               </span>
-              <span className="text-gray-500">by {event.organizer.username}</span>
+              <span className="text-muted-foreground">by {event.organizer.username}</span>
             </div>
             
             <div>
-              <h3 className="text-base sm:text-lg font-bold mb-2 text-white hover:text-sidebar-primary transition-colors">
+              <h3 className="text-base sm:text-lg font-bold mb-2 text-foreground hover:text-sidebar-primary transition-colors">
                 {event.title}
               </h3>
             </div>
             
-            <p className="text-xs sm:text-sm text-gray-300 mb-2 line-clamp-3 sm:line-clamp-2">{event.description}</p>
+            <p className="text-xs sm:text-sm text-foreground/75 mb-2 line-clamp-3 sm:line-clamp-2">{event.description}</p>
             
-            <div className="flex items-center gap-4 text-xs text-gray-400 mb-4">
+            <div className="flex items-center gap-4 text-xs text-muted-foreground mb-4">
               <div className="flex items-center gap-1">
                 <MapPin size={12} />
                 {event.location}
@@ -190,7 +190,7 @@ const EventCard = ({
       
       {/* Add the subtle divider line only between event items (not after the last one) */}
       {!isLast && (
-        <div className="mx-8 h-[0.5px] bg-gray-700/50"></div>
+        <div className="mx-8 h-[0.5px] bg-accent/60"></div>
       )}
     </Card>
   );

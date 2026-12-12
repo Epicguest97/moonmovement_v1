@@ -172,7 +172,7 @@ const UserManagement = ({ subreddit, canManageUsers }: UserManagementProps) => {
             <DialogContent className="bg-sidebar border-sidebar-border">
               <DialogHeader>
                 <DialogTitle className="text-sidebar-foreground">Ban User</DialogTitle>
-                <DialogDescription className="text-gray-400">
+                <DialogDescription className="text-muted-foreground">
                   Ban a user from this community. This will prevent them from posting or commenting.
                 </DialogDescription>
               </DialogHeader>
@@ -234,7 +234,7 @@ const UserManagement = ({ subreddit, canManageUsers }: UserManagementProps) => {
         {/* Banned Users List */}
         <div className="space-y-2">
           {bannedUsers.length === 0 ? (
-            <p className="text-gray-400 text-center py-4">No banned users</p>
+            <p className="text-muted-foreground text-center py-4">No banned users</p>
           ) : (
             bannedUsers.map((ban) => (
               <Card key={ban.id} className="bg-sidebar-accent border-sidebar-border">
@@ -242,11 +242,11 @@ const UserManagement = ({ subreddit, canManageUsers }: UserManagementProps) => {
                   <div className="flex items-center justify-between">
                     <div>
                       <div className="text-sidebar-foreground font-medium">u/{ban.user.username}</div>
-                      <div className="text-sm text-gray-400">
+                      <div className="text-sm text-muted-foreground">
                         Banned by u/{ban.bannedByUser.username} • {ban.duration} • {new Date(ban.createdAt).toLocaleDateString()}
                       </div>
                       {ban.reason && (
-                        <div className="text-sm text-gray-400 mt-1">Reason: {ban.reason}</div>
+                        <div className="text-sm text-muted-foreground mt-1">Reason: {ban.reason}</div>
                       )}
                     </div>
                     <Button
